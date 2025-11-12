@@ -1,5 +1,5 @@
-import BasePage from './base/basePage.js';
-import { URLS } from '../constants/urlConstants.js';
+import BasePage from '../base/basePage.js';
+import { URLS } from '../../constants/urlConstants.js';
 
 export default class HomePage extends BasePage {
     constructor(page) {
@@ -23,6 +23,10 @@ export default class HomePage extends BasePage {
             cartPopupItemName: 'p.product-name',
             cartPopupItemQty: 'p.quantity',
             cartPopupItemPrice: 'p.product-price',
+            cartPopupRemoveButtonByName: vegName => `//div[@class='product-info'][p[contains(text(),'${vegName}')]]/following-sibling::a`,
+            proceedToCheckoutButton: "//div[@class='action-block']/button[contains(text(),'PROCEED TO CHECKOUT')]",
+            diabledProceedToCheckoutButton: "//div[@class='action-block']//button[contains(text(),'PROCEED TO CHECKOUT') and contains(@class,'disabled')]",
+            emptyCart: 'div.cart-preview.active> div> div > div.empty-cart',
         };
     }
 
@@ -46,6 +50,13 @@ export default class HomePage extends BasePage {
 
     async isSearchBoxVisible() {
             return await this.page.isVisible(this.locators.searchBox);
+    }
+    async isEmptyCartVisible() {
+        return await this.page.isVisible(this.locators.emptyCart);
+    }
+
+    async isproceedToCheckoutButtonDisabled() {
+        return await this.page.isVisible(this.locators.diabledProceedToCheckoutButton);
     }
 
     async searchVegetable(vegName) {
@@ -92,6 +103,10 @@ export default class HomePage extends BasePage {
         await this.page.click(this.locators.cartIcon);
     }
 
+    async removeItemFromCartPopup(vegName) {
+        await this.page.click(this.locators.cartPopupRemoveButtonByName(vegName));
+    }
+
         async clickonIncreaseButton(vegName, times = 1) {
             for (let i = 0; i < times; i++) {
             await this.ui.clickElement(this.locators.quantityPlusButton(vegName));
@@ -101,7 +116,11 @@ export default class HomePage extends BasePage {
     async isCartItemsVisible() {
         return await this.page.isVisible(this.locators.cartItemPopup);
     }
-    // Dynamic method to extract all details from cart popup
+    
+    async clickOnProceedToCheckoutBtn() {
+        await this.ui.clickElement(this.locators.proceedToCheckoutButton);
+    }
+
 async getCartPopupDetails() {
     await this.page.waitForSelector(this.locators.cartPopupItemRows);
     const itemLocators = this.page.locator(this.locators.cartPopupItemRows);

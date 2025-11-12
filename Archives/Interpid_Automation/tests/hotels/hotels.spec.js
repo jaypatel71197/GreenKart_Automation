@@ -6,7 +6,7 @@ import HotelsSearchPage from '../../pageObjects/hotelPages/hotelSearchPage.js';
 import HotelsBookingPage from '../../pageObjects/hotelPages/HotelBookingPage.js';
 import HotelsInvoicePage from '../../pageObjects/hotelPages/hotelInvoicePage.js';
 import HotelDataFactory from '../../dataFactories/hotelDataFactory.js';
-import { URLS } from '../../constants/urlConstants.js';
+import { URLS } from '../constants/urlConstants.js';
 import { TEXT } from '../../constants/textConstants.js';
 
 test('Hotels | Verify search results reflects search details', async ({ page, log }) => {
