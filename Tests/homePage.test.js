@@ -14,9 +14,11 @@ test.describe('GreenKart Home Page', () => {
 
         log.info('Checking if search box is visible');
         expect(await homePage.isSearchBoxVisible()).toBeTruthy();
+
+        // add logo assertion here 
     });
 
-    test('should search for a vegetable and verify results', async ({ page, log }) => {
+    test('Verify search results are displayed correctly', async ({ page, log }) => {
         const homePage = new HomePage(page);
         const dto = VegetableCartDataFactory.getCart();
         log.info('Navigating to GreenKart home page');
@@ -44,7 +46,7 @@ test.describe('GreenKart Home Page', () => {
         expect(noResultMessage).toContain(TEXT.NO_RESULT_FOUND);
     });
 
-    test('should add searched vegetable to cart and verify cart info', async ({ page, log }) => {
+    test('Verify user can add single vegetable to cart', async ({ page, log }) => {
         const homePage = new HomePage(page);
         const dto = VegetableCartDataFactory.getCart('singleVeg');
         log.info('Navigating to GreenKart home page');
@@ -53,7 +55,7 @@ test.describe('GreenKart Home Page', () => {
         log.info(`Searching for vegetable: ${dto.name}`);
         await homePage.searchVegetable(dto.name);
 
-        log.info('Adding vegetable to cart');
+        log.info('Adding vegetable into cart');
         await homePage.clickAddToCartButton(dto.name);
 
         log.info('Getting vegetable details');
@@ -69,7 +71,7 @@ test.describe('GreenKart Home Page', () => {
         expect(cartInfo.price).toBe(vegDetails.price.toString());
     });
 
-    test('should add multiple vegetables to cart and verify cart info', async ({ page, log }) => {
+    test('Verify user can add multiple vegetables to cart', async ({ page, log }) => {
         const homePage = new HomePage(page);
         const dto = VegetableCartDataFactory.getCart('multipleVeg');
         await homePage.navigateToHome();
@@ -92,7 +94,7 @@ test.describe('GreenKart Home Page', () => {
         expect(cartInfo.price).toBe(totalPrice.toString());
     });
 
-        test('should add single vegetable with increased quantity and verify cart info', async ({ page, log }) => {
+        test('Verify user can add single vegetable with increased quantity to cart', async ({ page, log }) => {
         const homePage = new HomePage(page);
         const dto = VegetableCartDataFactory.getCart('multiQtyVeg');
         await homePage.navigateToHome();
@@ -122,7 +124,7 @@ test.describe('GreenKart Home Page', () => {
         expect(cartInfo.price).toBe(totalPrice.toString());
     });
 
-        test('should add multiple vegetables to cart, open cart popup, and assert cart popup details', async ({ page, log }) => {
+        test('Verify user can add multiple vegetables to cart, open cart popup, and assert cart popup details', async ({ page, log }) => {
         const homePage = new HomePage(page);
         const dto = VegetableCartDataFactory.getCart('multipleVeg');
         await homePage.navigateToHome();
@@ -154,7 +156,7 @@ test.describe('GreenKart Home Page', () => {
         expect(popupDetails[i].quantity.replace(/\D/g, '')).toBe(addedDetails[i].quantity);
         }
     });
-        test('should add single vegetable with increased quantity, open cart popup, and assert cart popup details', async ({ page, log }) => {
+        test('Verify user can add single vegetable with increased quantity to cart, open cart popup, and assert cart popup details', async ({ page, log }) => {
         const homePage = new HomePage(page);
         const dto = VegetableCartDataFactory.getCart('multiQtyVeg');
         await homePage.navigateToHome();
