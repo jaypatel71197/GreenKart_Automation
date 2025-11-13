@@ -1,11 +1,13 @@
-import BasePage from '../base/basePage.js';
+import BasePage from '../base/BasePage.js';
 import { URLS } from '../../constants/urlConstants.js';
 
 export default class HomePage extends BasePage {
     constructor(page) {
         super(page);
         this.locators = {
+            header: "//div[contains(@class, 'brand') and contains(., 'GREEN') and contains(., 'KART')]",
             searchBox: 'input.search-keyword',
+            productsWrapper:'div.products-wrapper > div',
             productCards: '.products .product',
             productName: 'h4.product-name',
             productPrice: 'p.product-price',
@@ -47,9 +49,16 @@ export default class HomePage extends BasePage {
     async navigateToHome() {
         await this.navigateToUrl(URLS.BASE, { waitForLoad: true });
     }
+    async getHomePageHeader() {
+    return (await this.page.locator(this.locators.header).textContent()).trim();
+}
 
     async isSearchBoxVisible() {
             return await this.page.isVisible(this.locators.searchBox);
+    }
+
+    async isProductsWrapperVisible() {
+        return await this.page.isVisible(this.locators.productsWrapper);
     }
     async isEmptyCartVisible() {
         return await this.page.isVisible(this.locators.emptyCart);

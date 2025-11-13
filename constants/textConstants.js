@@ -4,4 +4,5 @@ export const TEXT = {
   HOME_ADD_TO_CART: 'ADD TO CART',
   HOME_PAGE_NOT_LOADED: 'Home page did not load',
   NO_RESULT_FOUND: 'Sorry, no products matched your search!',
+  HOME_PAGE_HEADER: 'GREENKART'
 };

@@ -28,7 +28,7 @@ export class AppHelper {
 
   async getText(selector) {
     const value = await this.page.textContent(selector);
-    return (value || '').trim();
+    return (value).trim();
   }
 
   async getAttribute(selector, attribute) {

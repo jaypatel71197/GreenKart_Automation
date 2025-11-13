@@ -13,25 +13,24 @@ test.describe('GreenKart Home Page', () => {
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
-        log.info('Checking if search box is visible');
+        log.info('Verify home page opens successfully');
         expect(await homePage.isSearchBoxVisible()).toBeTruthy();
-
-        // add logo assertion here 
+        expect(await homePage.getHomePageHeader()).toBe(TEXT.HOME_PAGE_HEADER);
+        expect(await homePage.isProductsWrapperVisible()).toBeTruthy();
     });
 
     test('Verify search results are displayed correctly', async ({ page, log }) => {
         const homePage = new HomePage(page);
         const dto = VegetableCartDataFactory.getCart();
+
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
         log.info(`Search for vegetable`);
         await homePage.searchVegetable(dto.name);
-
-        log.info('Getting search results');
         const results = await homePage.getSearchResults();
 
-        log.info(`Search results`);
+        log.info(`Verify Search results are displayed correctly`);
         expect(results.some(name => name.toLowerCase().includes(dto.name.toLowerCase()))).toBeTruthy();
     });
 
@@ -53,22 +52,16 @@ test.describe('GreenKart Home Page', () => {
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
-        log.info(`Searching for vegetable: ${dto.name}`);
+        log.info(`Search vegetable`);
         await homePage.searchVegetable(dto.name);
 
-        log.info('Adding vegetable into cart');
+        log.info('Click on Add to Cart button');
         await homePage.clickAddToCartButton(dto.name);
-
-        log.info('Getting vegetable details');
         const vegDetails = await homePage.getVegetableDetails(dto.name);
 
-        log.info('Getting cart info');
+        log.info('Verify cart info matches added vegetable details');
         const cartInfo = await homePage.getCartInfo();
-
-        log.info('Asserting cart items');
         expect(cartInfo.items).toBe(vegDetails.quantity.toString());
-
-        log.info('Asserting cart price');
         expect(cartInfo.price).toBe(vegDetails.price.toString());
     });
 
@@ -85,13 +78,9 @@ test.describe('GreenKart Home Page', () => {
             totalPrice += Number(vegDetails.price);
         }
 
-        log.info('Getting cart info');
+        log.info('verify cart info matches added vegetable details');
         const cartInfo = await homePage.getCartInfo();
-
-        log.info('Asserting cart items');
         expect(cartInfo.items).toBe(dto.items.length.toString());
-
-        log.info('Asserting cart price');
         expect(cartInfo.price).toBe(totalPrice.toString());
     });
 
@@ -104,28 +93,23 @@ test.describe('GreenKart Home Page', () => {
         log.info(`Searching for vegetable: ${veg.name}`);
         await homePage.searchVegetable(veg.name);
 
-        log.info(`Increasing quantity for vegetable: ${veg.name}, times: ${veg.quantity - 1}`);
+        log.info(`Click on increase quantity button`);
         await homePage.clickonIncreaseButton(veg.name, veg.quantity - 1);
 
-        log.info('Adding vegetable to cart');
+        log.info('Click on Add to Cart button');
         await homePage.clickAddToCartButton(veg.name);
 
-        log.info('Getting vegetable details');
+        log.info('Get vegetable details');
         const vegDetails = await homePage.getVegetableDetails(veg.name);
-
         const totalPrice = Number(vegDetails.price) * Number(vegDetails.quantity);
 
-        log.info('Getting cart info');
+        log.info('Verify cart info matches added vegetable details');
         const cartInfo = await homePage.getCartInfo();
-
-        log.info('Asserting cart items');
         expect(cartInfo.items).toBe('1');
-
-        log.info('Asserting cart price');
         expect(cartInfo.price).toBe(totalPrice.toString());
     });
 
-        test('Verify user can add multiple vegetables to cart, open cart popup, and assert cart popup details', async ({ page, log }) => {
+        test('Verify user can add multiple vegetables to cart and verify with cart popup details', async ({ page, log }) => {
         const homePage = new HomePage(page);
         const dto = VegetableCartDataFactory.getCart('multipleVeg');
         await homePage.navigateToHome();
@@ -142,13 +126,12 @@ test.describe('GreenKart Home Page', () => {
             });
         }
 
-        log.info('Opening cart popup');
+        log.info('Click on cart icon');
         await homePage.clickOnCartIcon();
 
-        log.info('Getting cart popup details');
+        log.info('Getting cart popup details and verify details with actual added details');
         const popupDetails = await homePage.getCartPopupDetails();
 
-        log.info('Asserting cart popup details');
         expect(popupDetails.length).toBe(addedDetails.length);
 
         for (let i = 0; i < addedDetails.length; i++) {
@@ -157,7 +140,7 @@ test.describe('GreenKart Home Page', () => {
         expect(popupDetails[i].quantity.replace(/\D/g, '')).toBe(addedDetails[i].quantity);
         }
     });
-        test('Verify user can add single vegetable with increased quantity to cart, open cart popup, and assert cart popup details', async ({ page, log }) => {
+        test('Verify user can add single vegetable with increased quantity to cart and verify with cart popup details', async ({ page, log }) => {
         const homePage = new HomePage(page);
         const dto = VegetableCartDataFactory.getCart('multiQtyVeg');
         await homePage.navigateToHome();
@@ -166,22 +149,21 @@ test.describe('GreenKart Home Page', () => {
         log.info(`Searching for vegetable: ${veg.name}`);
         await homePage.searchVegetable(veg.name);
 
-        log.info(`Increasing quantity for vegetable: ${veg.name}, times: ${veg.quantity - 1}`);
+        log.info(`Click on increase quantity button`);
         await homePage.clickonIncreaseButton(veg.name, veg.quantity - 1);
 
-        log.info('Adding vegetable to cart');
+        log.info('Click on Add to Cart button');
         await homePage.clickAddToCartButton(veg.name);
 
-        log.info('Getting vegetable details');
+        log.info('Get vegetable details');
         const vegDetails = await homePage.getVegetableDetails(veg.name);
 
-        log.info('Opening cart popup');
+        log.info('Click on cart icon');
         await homePage.clickOnCartIcon();
 
-        log.info('Getting cart popup details');
+        log.info('Getting cart popup details and verify details with actual added details');
         const popupDetails = await homePage.getCartPopupDetails();
 
-        log.info('Asserting cart popup details');
         expect(popupDetails.length).toBe(1);
         expect(popupDetails[0].name).toBe(vegDetails.name);
         expect(popupDetails[0].price).toBe(vegDetails.price);
@@ -195,29 +177,26 @@ test.describe('GreenKart Home Page', () => {
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
-        log.info(`Searching for vegetable: ${dto.name}`);
+        log.info(`Searc vegetable`);
         await homePage.searchVegetable(dto.name);
 
-        log.info('Getting vegetable details');
+        log.info('Get vegetable details');
         const vegDetails = await homePage.getVegetableDetails(dto.name);
 
-        log.info('Adding vegetable into cart');
+        log.info('Click on Add to Cart button');
         await homePage.clickAddToCartButton(dto.name);
 
-        log.info('Opening cart popup');
+        log.info('Click on cart icon');
         await homePage.clickOnCartIcon();
 
         log.info('Verifying item is present in cart popup');
         let popupDetails = await homePage.getCartPopupDetails();
         expect(popupDetails.some(item => item.name === vegDetails.name)).toBeTruthy();
 
-        log.info('Removing the vegetable from cart popup');
+        log.info('Removing the vegetable from cart popup and verify cart is empty');
         await homePage.removeItemFromCartPopup(vegDetails.name);
 
-        log.info('Verifying empty cart message is visible');
         expect(await homePage.isEmptyCartVisible()).toBeTruthy();
-
-        log.info('Verifying proceed to checkout button is disabled');
         expect(await homePage.isproceedToCheckoutButtonDisabled()).toBeTruthy();
 
         log.info('Verifying cart info shows 0 items and 0 price');

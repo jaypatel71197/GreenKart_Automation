@@ -11,8 +11,4 @@ export default class BasePage {
     await this.ui.navigateTo(url);
     if (options.waitForLoad) await this.ui.waitForPageLoad();
   }
-
-  async getTrimmedText(selector) {
-    return await this.ui.getText(selector);
-  }
 }

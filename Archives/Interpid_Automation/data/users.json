@@ -1,8 +1,0 @@
-{
-  "scenarios": [
-    { "type": "passwordStrong", "value": "TestPassword123!" },
-    { "type": "invalidEmailList", "values": ["invalid-email-format"] },
-    { "type": "userLogin", "email": "Test_User_7_11_97@yopmail.com", "password": "TestPassword123!" },
-    { "type": "userInvalid", "email": "nonexistent@example.com", "password": "wrongpassword" }
-  ]
-}
