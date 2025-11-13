@@ -12,16 +12,10 @@ export default class CartPage extends BasePage {
             summaryDiscount: "//div[contains(text(),'Discount')]",
             summaryTotalAfterDiscount: "//div[contains(text(),'Total After Discount')]",
             applyButton: "//button[contains(text(),'Apply')]",
-            placeOrderButton: "//button[contains(text(),'Place Order')]"
+            placeOrderButton: "//button[contains(text(),'Place Order')]",
+            promoCodeInput: 'input.promoCode',
+            invalidPromoInfo: 'span.promoInfo',
         };
-    }
-
-    async clickOnApplyButton() {
-        await this.page.click(this.locators.applyButton);
-    }
-
-    async clickOnPlaceOrderButton() {
-        await this.page.click(this.locators.placeOrderButton);
     }
 
     async getCheckoutSummaryDetails() {
@@ -55,4 +49,21 @@ export default class CartPage extends BasePage {
         }
         return items;
     }
+
+    async enterPromoCode(promoCode) {
+    await this.page.fill(this.locators.promoCodeInput, promoCode);
+    }
+
+        async clickOnApplyButton() {
+        await this.page.click(this.locators.applyButton);
+    }
+
+        async clickOnPlaceOrderButton() {
+        await this.page.click(this.locators.placeOrderButton);
+    }
+
+        async getInvalidPromoText() {
+        return (await this.page.locator(this.locators.invalidPromoInfo).textContent()).trim();
+    }
+    
 }

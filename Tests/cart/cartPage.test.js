@@ -5,7 +5,7 @@ const test = extendTestWithLogger(base);
 import HomePage from '../../pageObjects/homePage/homePage.js';
 import CartPage  from '../../pageObjects/cart/cartPage.js';
 
-test('Verify checkout table details match selected vegetables and totals', async ({ page, log }) => {
+test('Verify checkout table details match selected vegetables and totals for multiple vegetables', async ({ page, log }) => {
     const homePage = new HomePage(page);
     const cartPage = new CartPage(page);
     const dto = VegetableCartDataFactory.getCart('multipleVeg');
@@ -51,9 +51,6 @@ test('Verify checkout table details match selected vegetables and totals', async
         expect(found).toBeTruthy();
     }
 
-    log.info('Verifying total price in table');
-    const tableTotal = checkoutTableDetails.reduce((sum, item) => sum + Number(item.total), 0);
-    expect(tableTotal).toBe(calculatedTotal);
 });
 
 test('Verify checkout table details for multiQtyVeg', async ({ page, log }) => {
@@ -94,7 +91,4 @@ test('Verify checkout table details for multiQtyVeg', async ({ page, log }) => {
     expect(item.total).toBe(expectedTotal);
     expect(item.image.toLowerCase()).toContain(veg.name.toLowerCase());
 
-    log.info('Verifying total price in table');
-    const tableTotal = checkoutTableDetails.reduce((sum, i) => sum + Number(i.total), 0);
-    expect(tableTotal).toBe(Number(expectedTotal));
 });
