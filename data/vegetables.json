@@ -1,7 +1,7 @@
 {
   "scenarios": [
     { "type": "singleVeg", "items": [ { "name": "Cucumber", "quantity": 1 } ] },
-    { "type": "multipleVeg", "items": [ { "name": "Cucumber", "quantity": 1 }, { "name": "Tomato", "quantity": 1 } ] },
+    { "type": "multipleVeg", "items": [ { "name": "Cucumber", "quantity": 1 }, { "name": "Tomato", "quantity": 2 } ] },
     { "type": "multiQtyVeg", "items": [ { "name": "Potato", "quantity": 5 } ] },
     { "type": "invalidVeg", "items": [ { "name": "InvalidVegetableName", "quantity": 1 } ] }
   ]

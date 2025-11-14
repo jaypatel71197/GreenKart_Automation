@@ -21,7 +21,7 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify search results are displayed correctly', async ({ page, log }) => {
         const homePage = new HomePage(page);
-        const dto = VegetableCartDataFactory.getCart();
+    const dto = VegetableCartDataFactory.getData();
 
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
@@ -39,7 +39,7 @@ test.describe('GreenKart Home Page', () => {
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
-        const dto = VegetableCartDataFactory.getCart('invalidVeg');
+    const dto = VegetableCartDataFactory.getData('invalidVeg');
         await homePage.searchVegetable(dto.name);
 
         const noResultMessage = await homePage.getNoResultMessage();
@@ -48,7 +48,7 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify user can add single vegetable to cart', async ({ page, log }) => {
         const homePage = new HomePage(page);
-        const dto = VegetableCartDataFactory.getCart('singleVeg');
+    const dto = VegetableCartDataFactory.getData('singleVeg');
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
@@ -67,7 +67,7 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify user can add multiple vegetables to cart', async ({ page, log }) => {
         const homePage = new HomePage(page);
-        const dto = VegetableCartDataFactory.getCart('multipleVeg');
+    const dto = VegetableCartDataFactory.getData('multipleVeg');
         await homePage.navigateToHome();
 
         let totalPrice = 0;
@@ -86,7 +86,7 @@ test.describe('GreenKart Home Page', () => {
 
         test('Verify user can add single vegetable with increased quantity to cart', async ({ page, log }) => {
         const homePage = new HomePage(page);
-        const dto = VegetableCartDataFactory.getCart('multiQtyVeg');
+    const dto = VegetableCartDataFactory.getData('multiQtyVeg');
         await homePage.navigateToHome();
 
         const veg = dto.items[0];
@@ -111,7 +111,7 @@ test.describe('GreenKart Home Page', () => {
 
         test('Verify user can add multiple vegetables to cart and verify with cart popup details', async ({ page, log }) => {
         const homePage = new HomePage(page);
-        const dto = VegetableCartDataFactory.getCart('multipleVeg');
+    const dto = VegetableCartDataFactory.getData('multipleVeg');
         await homePage.navigateToHome();
 
         const addedDetails = [];
@@ -142,7 +142,7 @@ test.describe('GreenKart Home Page', () => {
     });
         test('Verify user can add single vegetable with increased quantity to cart and verify with cart popup details', async ({ page, log }) => {
         const homePage = new HomePage(page);
-        const dto = VegetableCartDataFactory.getCart('multiQtyVeg');
+    const dto = VegetableCartDataFactory.getData('multiQtyVeg');
         await homePage.navigateToHome();
 
         const veg = dto.items[0];
@@ -172,7 +172,7 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify removing single vegetable from cart popup', async ({ page, log }) => {
         const homePage = new HomePage(page);
-        const dto = VegetableCartDataFactory.getCart('singleVeg');
+    const dto = VegetableCartDataFactory.getData('singleVeg');
 
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
@@ -207,7 +207,7 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify removing one vegetable from cart updates cart info', async ({ page, log }) => {
         const homePage = new HomePage(page);
-        const dto = VegetableCartDataFactory.getCart('multipleVeg');
+    const dto = VegetableCartDataFactory.getData('multipleVeg');
 
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();

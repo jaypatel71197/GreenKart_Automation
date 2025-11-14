@@ -8,7 +8,7 @@ import CartPage  from '../../pageObjects/cart/cartPage.js';
 test('Verify checkout table details match selected vegetables and totals for multiple vegetables', async ({ page, log }) => {
     const homePage = new HomePage(page);
     const cartPage = new CartPage(page);
-    const dto = VegetableCartDataFactory.getCart('multipleVeg');
+    const dto = VegetableCartDataFactory.getData('multipleVeg');
 
     log.info('Navigating to GreenKart home page');
     await homePage.navigateToHome();
@@ -56,7 +56,7 @@ test('Verify checkout table details match selected vegetables and totals for mul
 test('Verify checkout table details for multiQtyVeg', async ({ page, log }) => {
     const homePage = new HomePage(page);
     const cartPage = new CartPage(page);
-    const dto = VegetableCartDataFactory.getCart('multiQtyVeg');
+    const dto = VegetableCartDataFactory.getData('multiQtyVeg');
     const veg = dto.items[0];
 
     log.info('Navigating to GreenKart home page');

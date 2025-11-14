@@ -7,10 +7,10 @@ export default class CartPage extends BasePage {
         this.locators = {
             checkoutTableRows: "//table[@class='cartTable']/tbody/tr",
             checkoutRowCells: 'td',
-            summaryNoOfItems: "//div[contains(text(),'No. of Items')]",
-            summaryTotalAmount: "//div[contains(text(),'Total Amount')]",
-            summaryDiscount: "//div[contains(text(),'Discount')]",
-            summaryTotalAfterDiscount: "//div[contains(text(),'Total After Discount')]",
+            summarySection: "div[style*='text-align: right']",
+            summaryTotalAmount: "span.totAmt",
+            summaryDiscount: "span.discountPerc",
+            summaryTotalAfterDiscount: "//b[text()='Total After Discount : ']/following-sibling::span",
             applyButton: "//button[contains(text(),'Apply')]",
             placeOrderButton: "//button[contains(text(),'Place Order')]",
             promoCodeInput: 'input.promoCode',
@@ -19,13 +19,15 @@ export default class CartPage extends BasePage {
     }
 
     async getCheckoutSummaryDetails() {
-        const noOfItemsText = await this.page.locator(this.locators.summaryNoOfItems).textContent();
+        const summaryText = await this.page.locator(this.locators.summarySection).textContent();
+        const noOfItemsMatch = summaryText.match(/No\. of Items\s*:\s*(\d+)/);
+        const noOfItems = noOfItemsMatch ? noOfItemsMatch[1] : '';
         const totalAmountText = await this.page.locator(this.locators.summaryTotalAmount).textContent();
         const discountText = await this.page.locator(this.locators.summaryDiscount).textContent();
         const totalAfterDiscountText = await this.page.locator(this.locators.summaryTotalAfterDiscount).textContent();
 
         return {
-            noOfItems: noOfItemsText.replace(/[^0-9]/g, ''),
+            noOfItems,
             totalAmount: totalAmountText.replace(/[^0-9]/g, ''),
             discount: discountText.replace(/[^0-9%]/g, ''),
             totalAfterDiscount: totalAfterDiscountText.replace(/[^0-9]/g, '')
