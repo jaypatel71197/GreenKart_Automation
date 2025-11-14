@@ -1,0 +1,219 @@
+import SelectCountryPage from '../../pageObjects/selectCountry/selectCountryPage.js';
+import VegetableCartDataFactory from '../../dataFactories/vegetableCartDataFactory.js';
+import { test as base, expect } from '@playwright/test';
+import { extendTestWithLogger } from '../../utils/helpers/testWithLogger.js';
+const test = extendTestWithLogger(base);
+import HomePage from '../../pageObjects/homePage/homePage.js';
+import CartPage  from '../../pageObjects/cart/cartPage.js';
+
+test.describe('GreenKart Cart Page', () => {
+    test('Verify checkout table details match selected vegetables and totals for multiple vegetables', async ({ page, log }) => {
+        const homePage = new HomePage(page);
+        const cartPage = new CartPage(page);
+        const vegetableData = VegetableCartDataFactory.getData('multipleVeg');
+
+        log.info('Navigating to GreenKart home page');
+        await homePage.navigateToHome();
+
+        const selectedItems = [];
+        let calculatedTotal = 0;
+        for (const veg of vegetableData.items) {
+            log.info(`Adding vegetable to cart: ${veg.name}`);
+            await homePage.clickAddToCartButton(veg.name);
+            const vegDetails = await homePage.getVegetableDetails(veg.name);
+            const total = (Number(vegDetails.price) * Number(vegDetails.quantity)).toString();
+            calculatedTotal += Number(total);
+            selectedItems.push({
+                name: vegDetails.name,
+                quantity: vegDetails.quantity,
+                price: vegDetails.price,
+                total,
+                vegName: veg.name
+            });
+        }
+
+        log.info('Opening cart popup');
+        await homePage.clickOnCartIcon();
+        log.info('Proceeding to checkout');
+    await homePage.proceedToCheckout();
+
+        log.info('Getting checkout table details');
+        const checkoutTableDetails = await cartPage.getCheckoutTableDetails();
+        expect(checkoutTableDetails.length).toBe(selectedItems.length);
+
+        for (const selected of selectedItems) {
+            log.info(`Verifying checkout details for: ${selected.name}`);
+            const found = checkoutTableDetails.find(item =>
+                item.name === selected.name &&
+                item.quantity === selected.quantity &&
+                item.price === selected.price &&
+                item.total === selected.total &&
+                item.image.toLowerCase().includes(selected.vegName.toLowerCase())
+            );
+            expect(found).toBeTruthy();
+        }
+
+    });
+
+    test('Verify checkout table details for multiQtyVeg', async ({ page, log }) => {
+        const homePage = new HomePage(page);
+        const cartPage = new CartPage(page);
+        const vegetableData = VegetableCartDataFactory.getData('multiQtyVeg');
+        const veg = vegetableData.items[0];
+
+        log.info('Navigating to GreenKart home page');
+        await homePage.navigateToHome();
+
+        log.info(`Searching for vegetable: ${veg.name}`);
+        await homePage.searchVegetable(veg.name);
+        log.info(`Increasing quantity for vegetable: ${veg.name}, times: ${veg.quantity - 1}`);
+        await homePage.clickonIncreaseButton(veg.name, veg.quantity - 1);
+        log.info('Adding vegetable to cart');
+        await homePage.clickAddToCartButton(veg.name);
+
+        log.info('Getting vegetable details');
+        const vegDetails = await homePage.getVegetableDetails(veg.name);
+        const expectedTotal = (Number(vegDetails.price) * Number(vegDetails.quantity)).toString();
+
+        log.info('Opening cart popup');
+        await homePage.clickOnCartIcon();
+        log.info('Proceeding to checkout');
+    await homePage.proceedToCheckout();
+
+        log.info('Getting checkout table details');
+        const checkoutTableDetails = await cartPage.getCheckoutTableDetails();
+
+        expect(checkoutTableDetails.length).toBe(1);
+
+        log.info('Verifying checkout table details for vegetable');
+        const item = checkoutTableDetails[0];
+        expect(item.name).toBe(vegDetails.name);
+        expect(item.quantity).toBe(vegDetails.quantity);
+        expect(item.price).toBe(vegDetails.price);
+        expect(item.total).toBe(expectedTotal);
+        expect(item.image.toLowerCase()).toContain(veg.name.toLowerCase());
+
+    });
+
+    test('Verify summary details with selected details for multiple vegetables', async ({ page, log }) => {
+        const homePage = new HomePage(page);
+        const cartPage = new CartPage(page);
+        const vegetableData = VegetableCartDataFactory.getData('multipleVeg');
+
+        log.info('Navigating to GreenKart home page');
+        await homePage.navigateToHome();
+
+        const selectedItems = [];
+        let grandTotal = 0;
+        for (const veg of vegetableData.items) {
+            if (veg.quantity > 1) {
+                await homePage.clickonIncreaseButton(veg.name, veg.quantity - 1);
+            }
+            log.info(`Adding vegetable to cart: ${veg.name}`);
+            await homePage.clickAddToCartButton(veg.name);
+            const vegDetails = await homePage.getVegetableDetails(veg.name);
+            const total = (Number(vegDetails.price) * Number(vegDetails.quantity));
+            selectedItems.push({
+                name: vegDetails.name,
+                unitPrice: vegDetails.price,
+                quantity: vegDetails.quantity,
+                total,
+                vegName: veg.name
+            });
+            grandTotal += total;
+        }
+
+        log.info('Opening cart popup');
+        await homePage.clickOnCartIcon();
+        log.info('Proceeding to checkout');
+    await homePage.proceedToCheckout();
+
+        log.info('Getting summary details');
+        const summary = await cartPage.getCheckoutSummaryDetails();
+        console.log('Checkout Summary:', summary);
+
+        expect(summary.noOfItems).toBe(vegetableData.items.length.toString());
+        expect(Number(summary.totalAmount)).toBe(grandTotal);
+            const discountPercent = Number(summary.discount);
+            const expectedDiscountedAmount = grandTotal * (1 - discountPercent / 100);
+            if (discountPercent === 0) {
+                expect(Number(summary.totalAfterDiscount)).toBe(grandTotal);
+            } else {
+                expect(Number(summary.totalAfterDiscount)).toBe(expectedDiscountedAmount);
+            }
+    });
+
+    test('Verify summary details with selected details for single vegetable with multiple quantity', async ({ page, log }) => {
+        const homePage = new HomePage(page);
+        const cartPage = new CartPage(page);
+        const vegetableData = VegetableCartDataFactory.getData('multiQtyVeg');
+        const veg = vegetableData.items[0];
+
+        log.info('Navigating to GreenKart home page');
+        await homePage.navigateToHome();
+
+        log.info(`Searching for vegetable: ${veg.name}`);
+        await homePage.searchVegetable(veg.name);
+        if (veg.quantity > 1) {
+            log.info(`Increasing quantity for vegetable: ${veg.name}, times: ${veg.quantity - 1}`);
+            await homePage.clickonIncreaseButton(veg.name, veg.quantity - 1);
+        }
+        log.info('Adding vegetable to cart');
+        await homePage.clickAddToCartButton(veg.name);
+
+        log.info('Getting vegetable details');
+        const vegDetails = await homePage.getVegetableDetails(veg.name);
+        const grandTotal = Number(vegDetails.price) * Number(vegDetails.quantity);
+
+        log.info('Opening cart popup');
+        await homePage.clickOnCartIcon();
+        log.info('Proceeding to checkout');
+        await homePage.proceedToCheckout();
+
+        log.info('Getting summary details');
+        const summary = await cartPage.getCheckoutSummaryDetails();
+        console.log('Checkout Summary:', summary);
+
+        expect(summary.noOfItems).toBe('1');
+        expect(Number(summary.totalAmount)).toBe(grandTotal);
+        const discountPercent = Number(summary.discount);
+        const expectedDiscountedAmount = grandTotal * (1 - discountPercent / 100);
+        if (discountPercent === 0) {
+            expect(Number(summary.totalAfterDiscount)).toBe(grandTotal);
+        } else {
+            expect(Number(summary.totalAfterDiscount)).toBe(expectedDiscountedAmount);
+        }
+    });
+
+    test('Verify summary error type message is visible while user tries to click on proceed button without checking agree to terms check box', async ({ page, log }) => {
+        const homePage = new HomePage(page);
+        const cartPage = new CartPage(page);
+        const selectCountryPage = new SelectCountryPage(page);
+        const vegetableData = VegetableCartDataFactory.getData('singleVeg');
+        const vegName = vegetableData.name;
+
+        log.info('Navigating to GreenKart home page');
+        await homePage.navigateToHome();
+
+        log.info('Search for vegetable and assert result');
+        await homePage.searchVegetable(vegName);
+
+        log.info('Add vegetable to cart');
+        await homePage.clickAddToCartButton(vegName);
+
+        log.info('Opening cart popup');
+        await homePage.clickOnCartIcon();
+
+        log.info('Proceeding to checkout');
+        await homePage.proceedToCheckout();
+        await cartPage.clickOnPlaceOrderButton();
+
+        log.info('Trying to proceed without agreeing to terms');
+        await selectCountryPage.clickProceedButton();
+
+        log.info('Verifying error type message is visible');
+        const errorMessage = await selectCountryPage.getAlertErrorMessage();
+        expect(errorMessage).toBeDefined();
+        expect(errorMessage.length).toBeGreaterThan(0);
+    });
+});

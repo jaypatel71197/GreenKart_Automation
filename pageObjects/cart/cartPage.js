@@ -29,7 +29,7 @@ export default class CartPage extends BasePage {
         return {
             noOfItems,
             totalAmount: totalAmountText.replace(/[^0-9]/g, ''),
-            discount: discountText.replace(/[^0-9%]/g, ''),
+            discount: discountText.replace(/[^0-9]/g, ''),
             totalAfterDiscount: totalAfterDiscountText.replace(/[^0-9]/g, '')
         };
     }

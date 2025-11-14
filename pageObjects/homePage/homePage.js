@@ -126,7 +126,7 @@ export default class HomePage extends BasePage {
         return await this.page.isVisible(this.locators.cartItemPopup);
     }
     
-    async clickOnProceedToCheckoutBtn() {
+    async proceedToCheckout() {
         await this.ui.clickElement(this.locators.proceedToCheckoutButton);
     }
 

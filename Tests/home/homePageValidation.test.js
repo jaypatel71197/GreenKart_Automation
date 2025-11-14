@@ -21,17 +21,17 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify search results are displayed correctly', async ({ page, log }) => {
         const homePage = new HomePage(page);
-    const dto = VegetableCartDataFactory.getData();
+    const vegetableData = VegetableCartDataFactory.getData();
 
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
         log.info(`Search for vegetable`);
-        await homePage.searchVegetable(dto.name);
-        const results = await homePage.getSearchResults();
+    await homePage.searchVegetable(vegetableData.name);
+    const results = await homePage.getSearchResults();
 
-        log.info(`Verify Search results are displayed correctly`);
-        expect(results.some(name => name.toLowerCase().includes(dto.name.toLowerCase()))).toBeTruthy();
+    log.info(`Verify Search results are displayed correctly`);
+    expect(results.some(name => name.toLowerCase().includes(vegetableData.name.toLowerCase()))).toBeTruthy();
     });
 
      test('Verify invalid vegetable search gets no results', async ({ page, log }) => {
@@ -39,8 +39,8 @@ test.describe('GreenKart Home Page', () => {
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
-    const dto = VegetableCartDataFactory.getData('invalidVeg');
-        await homePage.searchVegetable(dto.name);
+    const vegetableData = VegetableCartDataFactory.getData('invalidVeg');
+        await homePage.searchVegetable(vegetableData.name);
 
         const noResultMessage = await homePage.getNoResultMessage();
         expect(noResultMessage).toContain(TEXT.NO_RESULT_FOUND);
@@ -48,16 +48,16 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify user can add single vegetable to cart', async ({ page, log }) => {
         const homePage = new HomePage(page);
-    const dto = VegetableCartDataFactory.getData('singleVeg');
+    const vegetableData = VegetableCartDataFactory.getData('singleVeg');
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
         log.info(`Search vegetable`);
-        await homePage.searchVegetable(dto.name);
+        await homePage.searchVegetable(vegetableData.name);
 
         log.info('Click on Add to Cart button');
-        await homePage.clickAddToCartButton(dto.name);
-        const vegDetails = await homePage.getVegetableDetails(dto.name);
+        await homePage.clickAddToCartButton(vegetableData.name);
+        const vegDetails = await homePage.getVegetableDetails(vegetableData.name);
 
         log.info('Verify cart info matches added vegetable details');
         const cartInfo = await homePage.getCartInfo();
@@ -67,11 +67,11 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify user can add multiple vegetables to cart', async ({ page, log }) => {
         const homePage = new HomePage(page);
-    const dto = VegetableCartDataFactory.getData('multipleVeg');
+    const vegetableData = VegetableCartDataFactory.getData('multipleVeg');
         await homePage.navigateToHome();
 
         let totalPrice = 0;
-        for (const veg of dto.items) {
+        for (const veg of vegetableData.items) {
             log.info(`Adding vegetable to cart: ${veg.name}`);
             const vegDetails = await homePage.getVegetableDetails(veg.name);
             await homePage.clickAddToCartButton(veg.name);
@@ -80,16 +80,16 @@ test.describe('GreenKart Home Page', () => {
 
         log.info('verify cart info matches added vegetable details');
         const cartInfo = await homePage.getCartInfo();
-        expect(cartInfo.items).toBe(dto.items.length.toString());
+        expect(cartInfo.items).toBe(vegetableData.items.length.toString());
         expect(cartInfo.price).toBe(totalPrice.toString());
     });
 
         test('Verify user can add single vegetable with increased quantity to cart', async ({ page, log }) => {
         const homePage = new HomePage(page);
-    const dto = VegetableCartDataFactory.getData('multiQtyVeg');
+    const vegetableData = VegetableCartDataFactory.getData('multiQtyVeg');
         await homePage.navigateToHome();
 
-        const veg = dto.items[0];
+        const veg = vegetableData.items[0];
         log.info(`Searching for vegetable: ${veg.name}`);
         await homePage.searchVegetable(veg.name);
 
@@ -111,11 +111,11 @@ test.describe('GreenKart Home Page', () => {
 
         test('Verify user can add multiple vegetables to cart and verify with cart popup details', async ({ page, log }) => {
         const homePage = new HomePage(page);
-    const dto = VegetableCartDataFactory.getData('multipleVeg');
+    const vegetableData = VegetableCartDataFactory.getData('multipleVeg');
         await homePage.navigateToHome();
 
         const addedDetails = [];
-        for (const veg of dto.items) {
+        for (const veg of vegetableData.items) {
             log.info(`Adding vegetable to cart: ${veg.name}`);
             const vegDetails = await homePage.getVegetableDetails(veg.name);
             await homePage.clickAddToCartButton(veg.name);
@@ -135,17 +135,17 @@ test.describe('GreenKart Home Page', () => {
         expect(popupDetails.length).toBe(addedDetails.length);
 
         for (let i = 0; i < addedDetails.length; i++) {
-        expect(popupDetails[i].name).toBe(addedDetails[i].name);
-        expect(popupDetails[i].price).toBe(addedDetails[i].price);
-        expect(popupDetails[i].quantity.replace(/\D/g, '')).toBe(addedDetails[i].quantity);
+            expect(popupDetails[i].name).toBe(addedDetails[i].name);
+            expect(popupDetails[i].price).toBe(addedDetails[i].price);
+            expect(popupDetails[i].quantity.replace(/\D/g, '')).toBe(addedDetails[i].quantity);
         }
     });
         test('Verify user can add single vegetable with increased quantity to cart and verify with cart popup details', async ({ page, log }) => {
         const homePage = new HomePage(page);
-    const dto = VegetableCartDataFactory.getData('multiQtyVeg');
+    const vegetableData = VegetableCartDataFactory.getData('multiQtyVeg');
         await homePage.navigateToHome();
 
-        const veg = dto.items[0];
+        const veg = vegetableData.items[0];
         log.info(`Searching for vegetable: ${veg.name}`);
         await homePage.searchVegetable(veg.name);
 
@@ -172,19 +172,19 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify removing single vegetable from cart popup', async ({ page, log }) => {
         const homePage = new HomePage(page);
-    const dto = VegetableCartDataFactory.getData('singleVeg');
+    const vegetableData = VegetableCartDataFactory.getData('singleVeg');
 
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
         log.info(`Searc vegetable`);
-        await homePage.searchVegetable(dto.name);
+        await homePage.searchVegetable(vegetableData.name);
 
         log.info('Get vegetable details');
-        const vegDetails = await homePage.getVegetableDetails(dto.name);
+        const vegDetails = await homePage.getVegetableDetails(vegetableData.name);
 
         log.info('Click on Add to Cart button');
-        await homePage.clickAddToCartButton(dto.name);
+        await homePage.clickAddToCartButton(vegetableData.name);
 
         log.info('Click on cart icon');
         await homePage.clickOnCartIcon();
@@ -207,14 +207,14 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify removing one vegetable from cart updates cart info', async ({ page, log }) => {
         const homePage = new HomePage(page);
-    const dto = VegetableCartDataFactory.getData('multipleVeg');
+        const vegetableData = VegetableCartDataFactory.getData('multipleVeg');
 
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
         let totalPrice = 0;
         const addedDetails = [];
-        for (const veg of dto.items) {
+        for (const veg of vegetableData.items) {
             log.info(`Adding vegetable to cart: ${veg.name}`);
             const vegDetails = await homePage.getVegetableDetails(veg.name);
             await homePage.clickAddToCartButton(veg.name);
@@ -255,14 +255,14 @@ test.describe('GreenKart Home Page', () => {
         log.info('Verifying cart info is updated after removal');
         
         const cartInfo = await homePage.getCartInfo();
-        const expectedItems = (dto.items.length - itemsToRemove.length).toString();
+        const expectedItems = (vegetableData.items.length - itemsToRemove.length).toString();
         const expectedPrice = (totalPrice - totalRemovedAmount).toString();
         totalPrice = totalPrice - totalRemovedAmount;
         expect(cartInfo.items.replace(/\D/g, '')).toBe(expectedItems);
         expect(cartInfo.price.replace(/\D/g, '')).toBe(expectedPrice);
         
     });
-
+    
 });
 
 
