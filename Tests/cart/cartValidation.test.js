@@ -5,7 +5,7 @@ import { extendTestWithLogger } from '../../utils/helpers/testWithLogger.js';
 const test = extendTestWithLogger(base);
 import HomePage from '../../pageObjects/homePage/homePage.js';
 import CartPage  from '../../pageObjects/cart/cartPage.js';
-import TermsAndConditionPage from '../../pageObjects/termsNadConditions/termsAndConditionPage.js';
+import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAndConditionPage.js';
 
 test.describe('GreenKart Cart Page', () => {
     test('Verify checkout table details match selected vegetables and totals for multiple vegetables', async ({ page, log }) => {
