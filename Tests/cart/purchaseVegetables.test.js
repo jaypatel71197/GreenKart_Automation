@@ -77,7 +77,11 @@ test.describe('GreenKart Purchase Vegetables', () => {
         log.info('Agree to terms and proceed');
         await selectCountryPage.clickAgreeToTerms();
         await selectCountryPage.clickProceedButton();
-    });
+
+        log.info('Assert success message');
+        const successMessage = await selectCountryPage.getSuccessMessgae();
+        expect(successMessage).toBe(TEXT.ORDER_SUCCESS_MESSAGE);
+        });
 
     test('End-to-end: Multiple vegetables purchase flow', async ({ page, log }) => {
         const homePage = new HomePage(page);
@@ -162,7 +166,11 @@ test.describe('GreenKart Purchase Vegetables', () => {
         log.info('Agree to terms and proceed');
         await selectCountryPage.clickAgreeToTerms();
         await selectCountryPage.clickProceedButton();
-    });
+
+        log.info('Assert success message');
+        const successMessage = await selectCountryPage.getSuccessMessgae();
+        expect(successMessage).toBe(TEXT.ORDER_SUCCESS_MESSAGE);
+        });
     
     test('End-to-end: Single vegetable with multiple quantity purchase flow', async ({ page, log }) => {
         const homePage = new HomePage(page);
@@ -239,5 +247,9 @@ test.describe('GreenKart Purchase Vegetables', () => {
         log.info('Agree to terms and proceed');
         await selectCountryPage.clickAgreeToTerms();
         await selectCountryPage.clickProceedButton();
-    });
+
+        log.info('Assert success message');
+        const successMessage = await selectCountryPage.getSuccessMessgae();
+        expect(successMessage).toBe(TEXT.ORDER_SUCCESS_MESSAGE);
+        });
 });

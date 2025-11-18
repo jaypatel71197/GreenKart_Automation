@@ -5,6 +5,7 @@ import { extendTestWithLogger } from '../../utils/helpers/testWithLogger.js';
 const test = extendTestWithLogger(base);
 import HomePage from '../../pageObjects/homePage/homePage.js';
 import CartPage  from '../../pageObjects/cart/cartPage.js';
+import TermsAndConditionPage from '../../pageObjects/termsNadConditions/termsAndConditionPage.js';
 
 test.describe('GreenKart Cart Page', () => {
     test('Verify checkout table details match selected vegetables and totals for multiple vegetables', async ({ page, log }) => {
@@ -215,5 +216,64 @@ test.describe('GreenKart Cart Page', () => {
         const errorMessage = await selectCountryPage.getAlertErrorMessage();
         expect(errorMessage).toBeDefined();
         expect(errorMessage.length).toBeGreaterThan(0);
+    });
+
+        test('Verify invalid promo code error message during checkout', async ({ page, log }) => {
+            const homePage = new HomePage(page);
+            const cartPage = new CartPage(page);
+            const vegetableData = VegetableCartDataFactory.getData('singleVeg');
+            const vegName = vegetableData.name;
+
+            log.info('Navigating to GreenKart home page');
+            await homePage.navigateToHome();
+
+            log.info('Search for vegetable and click on add to cart button');
+            await homePage.searchVegetable(vegName);
+            await homePage.clickAddToCartButton(vegName);
+
+            log.info('Open cart popup and click on proceed to checkout');
+            await homePage.clickOnCartIcon();
+            await homePage.proceedToCheckout();
+
+            log.info('Enter invalid promo code');
+            await cartPage.enterPromoCode('INVALIDCODE');
+            await cartPage.clickOnApplyButton();
+
+            log.info('Get invalid promo error text and assert');
+            const errorText = await cartPage.getInvalidPromoText();
+            expect(errorText).toBe('Invalid code ..!');
+    });
+
+    test('Verify Terms and Conditions page opens and text is correct from checkout flow', async ({ page, log }) => {
+        const homePage = new HomePage(page);
+        const cartPage = new CartPage(page);
+        const selectCountryPage = new SelectCountryPage(page);
+    
+
+        const vegetableData = VegetableCartDataFactory.getData('singleVeg');
+        const vegName = vegetableData.name;
+
+        log.info('Navigating to GreenKart home page, Search vegetable and click add to cart button');
+        await homePage.navigateToHome();
+        await homePage.searchVegetable(vegName);
+        await homePage.clickAddToCartButton(vegName);
+
+        log.info('Open cart popup and click on proceed to checkout button');
+        await homePage.clickOnCartIcon();
+        await homePage.proceedToCheckout();
+
+        log.info('Click on Place Order button');
+        await cartPage.clickOnPlaceOrderButton();
+
+        log.info('Click on Terms and Conditions link');
+        const [newPage] = await Promise.all([
+            page.context().waitForEvent('page'),
+            selectCountryPage.clickonTermsAndConditionsLink()
+        ]);
+
+        log.info('Verify Terms and Conditions page is opened and text is correct');
+        const termsAndConditionPage = new TermsAndConditionPage(newPage);
+        const termsText = await termsAndConditionPage.getTermsAndConditionsText();
+        expect(termsText).toContain('Here the terms and condition page Click to geo back Home'); 
     });
 });

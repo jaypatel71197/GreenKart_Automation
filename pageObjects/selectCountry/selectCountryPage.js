@@ -10,7 +10,8 @@ export default class SelectCountryPage extends BasePage {
       agreeToTermsCheckbox: this.page.locator("input.chkAgree"),
       termsAndConditionsLink: this.page.locator("//a[contains(text(),'Terms & Conditions')]"),
       alertErrorMessage: this.page.locator("span.errorAlert > b"),
-      proceedButton: this.page.locator("//button")
+      proceedButton: this.page.locator("//button"),
+      SuccessMessage: this.page.locator("//div[@class='wrapperTwo']/span"),
     };
   }
 
@@ -32,6 +33,10 @@ export default class SelectCountryPage extends BasePage {
 
   async getAlertErrorMessage() {
     return (await this.locators.alertErrorMessage.textContent()).trim();
+  }
+
+  async getSuccessMessgae() {
+    return (await this.locators.SuccessMessage.textContent()).trim();
   }
 
   async clickProceedButton() {
