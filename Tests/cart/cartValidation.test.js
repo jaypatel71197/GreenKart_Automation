@@ -6,6 +6,7 @@ const test = extendTestWithLogger(base);
 import HomePage from '../../pageObjects/homePage/homePage.js';
 import CartPage  from '../../pageObjects/cart/cartPage.js';
 import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAndConditionPage.js';
+import TopDealsPage from '../../pageObjects/TopDeals/topDealsPage.js';
 
 test.describe('GreenKart Cart Page', () => {
     test('Verify checkout table details match selected vegetables and totals for multiple vegetables', async ({ page, log }) => {
@@ -275,5 +276,16 @@ test.describe('GreenKart Cart Page', () => {
         const termsAndConditionPage = new TermsAndConditionPage(newPage);
         const termsText = await termsAndConditionPage.getTermsAndConditionsText();
         expect(termsText).toContain('Here the terms and condition page Click to geo back Home'); 
+    });
+
+    test('Navigate to Top Deals and print table data', async ({ page }) => {
+        const topDealsPage = new TopDealsPage(page);
+        const homePage = new HomePage(page);
+        await homePage.navigateToHome();
+
+        await topDealsPage.clickonTopDealsLink();
+
+        const tableData = await topDealsPage.getVegetableTableData();
+        console.log('Vegetable Table Data:', tableData);
     });
 });
