@@ -48,7 +48,7 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify user can add single vegetable to cart', async ({ page, log }) => {
         const homePage = new HomePage(page);
-    const vegetableData = VegetableCartDataFactory.getData('singleVeg');
+        const vegetableData = VegetableCartDataFactory.getData('singleVeg');
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
@@ -172,7 +172,7 @@ test.describe('GreenKart Home Page', () => {
 
     test('Verify removing single vegetable from cart popup', async ({ page, log }) => {
         const homePage = new HomePage(page);
-    const vegetableData = VegetableCartDataFactory.getData('singleVeg');
+        const vegetableData = VegetableCartDataFactory.getData('singleVeg');
 
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();

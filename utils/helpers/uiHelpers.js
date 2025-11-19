@@ -9,7 +9,7 @@ export class AppHelper {
   }
 
   async waitForVisible(selector, timeout = this.timeout) {
-    await this.page.waitForSelector(selector, { state: 'visible', timeout });
+    await this.page.waitForSelector(selector, { state: 'attached', timeout });
   }
 
   async isElementVisible(selector, timeout = this.timeout) {

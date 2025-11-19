@@ -278,14 +278,21 @@ test.describe('GreenKart Cart Page', () => {
         expect(termsText).toContain('Here the terms and condition page Click to geo back Home'); 
     });
 
-    test('Navigate to Top Deals and print table data', async ({ page }) => {
-        const topDealsPage = new TopDealsPage(page);
-        const homePage = new HomePage(page);
-        await homePage.navigateToHome();
 
-        await topDealsPage.clickonTopDealsLink();
 
-        const tableData = await topDealsPage.getVegetableTableData();
-        console.log('Vegetable Table Data:', tableData);
-    });
+test('Navigate to Top Deals and print table data', async ({ page }) => {
+    const homePage = new HomePage(page);
+    
+    await homePage.navigateToHome();
+
+    const [newPage] = await Promise.all([
+        page.context().waitForEvent('page'),
+        homePage.clickonTopDealsLink()
+    ]);
+
+    const topDealsPage = new TopDealsPage(newPage);
+    await newPage.waitForLoadState('domcontentloaded');
+    const tableData = await topDealsPage.getVegetableTableData();
+    console.log('Vegetable Table Data:', tableData);
+});
 });
