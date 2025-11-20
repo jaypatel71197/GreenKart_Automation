@@ -70,13 +70,7 @@ test.describe('GreenKart Home Page', () => {
     const vegetableData = VegetableCartDataFactory.getData('multipleVeg');
         await homePage.navigateToHome();
 
-        let totalPrice = 0;
-        for (const veg of vegetableData.items) {
-            log.info(`Adding vegetable to cart: ${veg.name}`);
-            const vegDetails = await homePage.getVegetableDetails(veg.name);
-            await homePage.clickAddToCartButton(veg.name);
-            totalPrice += Number(vegDetails.price);
-        }
+        const { addedDetails, totalPrice } = await homePage.addMultipleVegetablesToCart(vegetableData.items, log);
 
         log.info('verify cart info matches added vegetable details');
         const cartInfo = await homePage.getCartInfo();
@@ -114,17 +108,7 @@ test.describe('GreenKart Home Page', () => {
     const vegetableData = VegetableCartDataFactory.getData('multipleVeg');
         await homePage.navigateToHome();
 
-        const addedDetails = [];
-        for (const veg of vegetableData.items) {
-            log.info(`Adding vegetable to cart: ${veg.name}`);
-            const vegDetails = await homePage.getVegetableDetails(veg.name);
-            await homePage.clickAddToCartButton(veg.name);
-            addedDetails.push({
-                name: vegDetails.name,
-                price: vegDetails.price,
-                quantity: vegDetails.quantity
-            });
-        }
+        const { addedDetails } = await homePage.addMultipleVegetablesToCart(vegetableData.items, log);
 
         log.info('Click on cart icon');
         await homePage.clickOnCartIcon();
@@ -212,19 +196,7 @@ test.describe('GreenKart Home Page', () => {
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
 
-        let totalPrice = 0;
-        const addedDetails = [];
-        for (const veg of vegetableData.items) {
-            log.info(`Adding vegetable to cart: ${veg.name}`);
-            const vegDetails = await homePage.getVegetableDetails(veg.name);
-            await homePage.clickAddToCartButton(veg.name);
-            addedDetails.push({
-                name: vegDetails.name,
-                price: vegDetails.price,
-                quantity: vegDetails.quantity
-            });
-            totalPrice += Number(vegDetails.price);
-        }
+        const { addedDetails, totalPrice } = await homePage.addMultipleVegetablesToCart(vegetableData.items, log);
 
         log.info('Opening cart popup');
         await homePage.clickOnCartIcon();
@@ -257,7 +229,6 @@ test.describe('GreenKart Home Page', () => {
         const cartInfo = await homePage.getCartInfo();
         const expectedItems = (vegetableData.items.length - itemsToRemove.length).toString();
         const expectedPrice = (totalPrice - totalRemovedAmount).toString();
-        totalPrice = totalPrice - totalRemovedAmount;
         expect(cartInfo.items.replace(/\D/g, '')).toBe(expectedItems);
         expect(cartInfo.price.replace(/\D/g, '')).toBe(expectedPrice);
         

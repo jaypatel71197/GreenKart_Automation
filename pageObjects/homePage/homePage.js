@@ -152,5 +152,27 @@ async getCartPopupDetails() {
     }
     return items;
 }
+    async addMultipleVegetablesToCart(vegetableItems, log) {
+        let totalPrice = 0;
+        const addedDetails = [];
+        for (const veg of vegetableItems) {
+            if (log) log.info(`Adding vegetable to cart: ${veg.name}`);
+            if (veg.quantity > 1) {
+                await this.clickonIncreaseButton(veg.name, veg.quantity - 1);
+            }
+            const vegDetails = await this.getVegetableDetails(veg.name);
+            await this.clickAddToCartButton(veg.name);
+            const vegTotalPrice = (Number(vegDetails.price) * Number(vegDetails.quantity)).toString();
+            addedDetails.push({
+                name: vegDetails.name,
+                unitPrice: vegDetails.price,
+                price: vegTotalPrice,
+                quantity: vegDetails.quantity,
+                vegName: veg.name
+            });
+            totalPrice += Number(vegTotalPrice);
+        }
+        return { addedDetails, totalPrice };
+    }
 }
 

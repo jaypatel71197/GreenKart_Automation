@@ -97,25 +97,7 @@ test.describe('GreenKart Purchase Vegetables', () => {
         expect(await homePage.getHomePageHeader()).toBe(TEXT.HOME_PAGE_HEADER);
         expect(await homePage.isProductsWrapperVisible()).toBeTruthy();
 
-        let totalPrice = 0;
-        const addedDetails = [];
-        for (const veg of vegetableData.items) {
-            log.info(`Adding vegetable to cart: ${veg.name}`);
-            if (veg.quantity > 1) {
-                await homePage.clickonIncreaseButton(veg.name, veg.quantity - 1);
-            }
-            const vegDetails = await homePage.getVegetableDetails(veg.name);
-            await homePage.clickAddToCartButton(veg.name);
-            const vegTotalPrice = (Number(vegDetails.price) * Number(vegDetails.quantity)).toString();
-            addedDetails.push({
-                name: vegDetails.name,
-                unitPrice: vegDetails.price,
-                price: vegTotalPrice,
-                quantity: vegDetails.quantity,
-                vegName: veg.name
-            });
-            totalPrice += Number(vegTotalPrice);
-        }
+        const { addedDetails, totalPrice } = await homePage.addMultipleVegetablesToCart(vegetableData.items, log);
 
         log.info('Verify cart info matches added vegetables');
         const cartInfo = await homePage.getCartInfo();
@@ -149,8 +131,8 @@ test.describe('GreenKart Purchase Vegetables', () => {
 
         log.info('Verify summary details');
         const summary = await cartPage.getCheckoutSummaryDetails();
-        expect(summary.noOfItems).toBe(vegetableData.items.length.toString());
-        expect(summary.totalAmount).toBe(totalPrice.toString());
+            expect(summary.noOfItems).toBe(vegetableData.items.length.toString());
+            expect(summary.totalAmount).toBe(totalPrice.toString());
         if (summary.discountPercent) {
             const totalAmount = Number(summary.totalAmount);
             const discountPercent = Number(summary.discountPercent);
@@ -190,18 +172,9 @@ test.describe('GreenKart Purchase Vegetables', () => {
         log.info(`Search for vegetable: ${veg.name}`);
         await homePage.searchVegetable(veg.name);
 
-        log.info(`Increase quantity for vegetable: ${veg.name}, times: ${veg.quantity - 1}`);
-        if (veg.quantity > 1) {
-            await homePage.clickonIncreaseButton(veg.name, veg.quantity - 1);
-        }
-
-        log.info('Get vegetable details');
-        const vegDetails = await homePage.getVegetableDetails(veg.name);
-
-        log.info('Add vegetable to cart');
-        await homePage.clickAddToCartButton(veg.name);
-
-        const vegTotalPrice = (Number(vegDetails.price) * Number(vegDetails.quantity)).toString();
+        const { addedDetails } = await homePage.addMultipleVegetablesToCart([veg], log);
+        const vegDetails = addedDetails[0];
+        const vegTotalPrice = vegDetails.price;
 
         log.info('Verify cart info matches added vegetable');
         const cartInfo = await homePage.getCartInfo();
@@ -213,7 +186,7 @@ test.describe('GreenKart Purchase Vegetables', () => {
         const popupDetails = await homePage.getCartPopupDetails();
         expect(popupDetails.length).toBe(1);
         expect(popupDetails[0].name).toBe(vegDetails.name);
-        expect(popupDetails[0].price).toBe(vegDetails.price);
+        expect(popupDetails[0].price).toBe(vegDetails.unitPrice);
         expect(popupDetails[0].quantity.replace(/\D/g, '')).toBe(vegDetails.quantity);
 
         log.info('Proceed to checkout');
@@ -223,7 +196,7 @@ test.describe('GreenKart Purchase Vegetables', () => {
         const tableDetails = await cartPage.getCheckoutTableDetails();
         expect(tableDetails.length).toBe(1);
         expect(tableDetails[0].name).toBe(vegDetails.name);
-        expect(tableDetails[0].price).toBe(vegDetails.price);
+        expect(tableDetails[0].price).toBe(vegDetails.unitPrice);
         expect(tableDetails[0].quantity).toBe(vegDetails.quantity);
         expect(tableDetails[0].total).toBe(vegTotalPrice);
         expect(tableDetails[0].image.toLowerCase()).toContain(veg.name.toLowerCase());
@@ -253,3 +226,4 @@ test.describe('GreenKart Purchase Vegetables', () => {
         expect(successMessage).toBe(TEXT.ORDER_SUCCESS_MESSAGE);
         });
 });
+

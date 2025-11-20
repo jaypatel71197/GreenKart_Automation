@@ -39,7 +39,7 @@ export default class TopDealsPage extends BasePage {
     async clickOnLastButton() {
         await this.page.click(this.locators.lastButton);
     }
-async getVegetableTableData() {
+async getVegetableData() {
     await this.page.waitForSelector(this.locators.vegetableTableRows);
     const rows = this.page.locator(this.locators.vegetableTableRows);
     const rowCount = await rows.count();
@@ -57,10 +57,6 @@ async getVegetableTableData() {
     }
 
     return items;
-}
-
-
-
-    
+    }
 
 }
