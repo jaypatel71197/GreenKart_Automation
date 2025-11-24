@@ -4,7 +4,7 @@ import { extendTestWithLogger } from '../../utils/helpers/testWithLogger.js';
 const test = extendTestWithLogger(base);
 import HomePage from '../../pageObjects/homePage/homePage.js';
 import CartPage from '../../pageObjects/cart/cartPage.js';
-import VegetableCartDataFactory from '../../dataFactories/vegetableCartDataFactory.js';
+import vegetableScenarios from '../../data/vegetables.json';
 import { TEXT } from '../../constants/textConstants.js';
 import SelectCountryPage from '../../pageObjects/selectCountry/selectCountryPage.js';
 
@@ -13,8 +13,8 @@ test.describe('GreenKart Purchase Vegetables', () => {
         const homePage = new HomePage(page);
         const cartPage = new CartPage(page);
         const selectCountryPage = new SelectCountryPage(page);
-        const vegetableData = VegetableCartDataFactory.getData('singleVeg');
-        const vegName = vegetableData.name;
+    const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'singleVeg');
+    const vegName = vegetableData.name;
 
         log.info('Navigate to GreenKart home page');
         await homePage.navigateToHome();
@@ -87,7 +87,7 @@ test.describe('GreenKart Purchase Vegetables', () => {
         const homePage = new HomePage(page);
         const cartPage = new CartPage(page);
         const selectCountryPage = new SelectCountryPage(page);
-        const vegetableData = VegetableCartDataFactory.getData('multipleVeg');
+    const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'multipleVeg');
 
         log.info('Navigate to GreenKart home page');
         await homePage.navigateToHome();
@@ -158,8 +158,8 @@ test.describe('GreenKart Purchase Vegetables', () => {
         const homePage = new HomePage(page);
         const cartPage = new CartPage(page);
         const selectCountryPage = new SelectCountryPage(page);
-        const vegetableData = VegetableCartDataFactory.getData('multiQtyVeg');
-        const veg = vegetableData.items[0];
+    const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'multiQtyVeg');
+    const veg = { name: vegetableData.name, quantity: vegetableData.quantity };
 
         log.info('Navigate to GreenKart home page');
         await homePage.navigateToHome();

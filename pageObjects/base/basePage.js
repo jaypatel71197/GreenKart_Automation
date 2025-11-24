@@ -12,3 +12,4 @@ export default class BasePage {
     if (options.waitForLoad) await this.ui.waitForPageLoad();
   }
 }
+

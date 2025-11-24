@@ -1,5 +1,5 @@
 import SelectCountryPage from '../../pageObjects/selectCountry/selectCountryPage.js';
-import VegetableCartDataFactory from '../../dataFactories/vegetableCartDataFactory.js';
+import vegetableScenarios from '../../data/vegetables.json';
 import { test as base, expect } from '@playwright/test';
 import { extendTestWithLogger } from '../../utils/helpers/testWithLogger.js';
 const test = extendTestWithLogger(base);
@@ -12,7 +12,7 @@ import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAnd
         test('Verify checkout table details match selected vegetables and totals for multiple vegetables', async ({ page, log }) => {
             const homePage = new HomePage(page);
             const cartPage = new CartPage(page);
-            const vegetableData = VegetableCartDataFactory.getData('multipleVeg');
+            const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'multipleVeg');
 
             log.info('Navigating to GreenKart home page');
             await homePage.navigateToHome();
@@ -45,8 +45,8 @@ import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAnd
         test('Verify checkout table details for multiQtyVeg', async ({ page, log }) => {
             const homePage = new HomePage(page);
             const cartPage = new CartPage(page);
-            const vegetableData = VegetableCartDataFactory.getData('multiQtyVeg');
-            const veg = vegetableData.items[0];
+            const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'multiQtyVeg');
+            const veg = { name: vegetableData.name, quantity: vegetableData.quantity };
 
             log.info('Navigating to GreenKart home page');
             await homePage.navigateToHome();
@@ -85,7 +85,7 @@ import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAnd
         test('Verify summary details with selected details for multiple vegetables', async ({ page, log }) => {
             const homePage = new HomePage(page);
             const cartPage = new CartPage(page);
-            const vegetableData = VegetableCartDataFactory.getData('multipleVeg');
+            const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'multipleVeg');
 
             log.info('Navigating to GreenKart home page');
             await homePage.navigateToHome();
@@ -115,8 +115,8 @@ import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAnd
         test('Verify summary details with selected details for single vegetable with multiple quantity', async ({ page, log }) => {
             const homePage = new HomePage(page);
             const cartPage = new CartPage(page);
-            const vegetableData = VegetableCartDataFactory.getData('multiQtyVeg');
-            const veg = vegetableData.items[0];
+            const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'multiQtyVeg');
+            const veg = { name: vegetableData.name, quantity: vegetableData.quantity };
 
             log.info('Navigating to GreenKart home page');
             await homePage.navigateToHome();
@@ -158,7 +158,7 @@ import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAnd
             const homePage = new HomePage(page);
             const cartPage = new CartPage(page);
             const selectCountryPage = new SelectCountryPage(page);
-            const vegetableData = VegetableCartDataFactory.getData('singleVeg');
+            const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'singleVeg');
             const vegName = vegetableData.name;
 
             log.info('Navigating to GreenKart home page');
@@ -189,7 +189,7 @@ import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAnd
         test('Verify invalid promo code error message during checkout', async ({ page, log }) => {
             const homePage = new HomePage(page);
             const cartPage = new CartPage(page);
-            const vegetableData = VegetableCartDataFactory.getData('singleVeg');
+            const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'singleVeg');
             const vegName = vegetableData.name;
 
             log.info('Navigating to GreenKart home page');
@@ -218,7 +218,7 @@ import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAnd
             const selectCountryPage = new SelectCountryPage(page);
         
 
-            const vegetableData = VegetableCartDataFactory.getData('singleVeg');
+            const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'singleVeg');
             const vegName = vegetableData.name;
 
             log.info('Navigating to GreenKart home page, Search vegetable and click add to cart button');
