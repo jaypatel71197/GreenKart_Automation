@@ -97,7 +97,7 @@ test.describe('GreenKart Purchase Vegetables', () => {
         expect(await homePage.getHomePageHeader()).toBe(TEXT.HOME_PAGE_HEADER);
         expect(await homePage.isProductsWrapperVisible()).toBeTruthy();
 
-        const { addedDetails, totalPrice } = await homePage.addMultipleVegetablesToCart(vegetableData.items, log);
+        const { addedDetails, totalPrice } = await homePage.addMultipleVegetablesToCart(vegetableData.items);
 
         log.info('Verify cart info matches added vegetables');
         const cartInfo = await homePage.getCartInfo();
@@ -172,7 +172,7 @@ test.describe('GreenKart Purchase Vegetables', () => {
         log.info(`Search for vegetable: ${veg.name}`);
         await homePage.searchVegetable(veg.name);
 
-        const { addedDetails } = await homePage.addMultipleVegetablesToCart([veg], log);
+        const { addedDetails } = await homePage.addMultipleVegetablesToCart([veg]);
         const vegDetails = addedDetails[0];
         const vegTotalPrice = vegDetails.price;
 

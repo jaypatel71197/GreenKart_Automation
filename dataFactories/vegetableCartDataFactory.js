@@ -1,12 +1,12 @@
 import VegetableCartDTO from '../dataObjects/vegetableCartDTO.js';
-import CFG from '../data/vegetables.json' assert { type: 'json' };
+import vegetableData from '../data/vegetables.json' assert { type: 'json' };
 
-const scenario = type => (CFG.scenarios).find(entry => entry.type === type);
+const getScenarioByType = type => (vegetableData.scenarios).find(entry => entry.type === type);
 
 export default class VegetableCartDataFactory {
   static getData(type = 'singleVeg') {
     const dto = new VegetableCartDTO();
-    const selected = scenario(type);
+    const selected = getScenarioByType(type);
 
     switch (type) {
       case 'multipleVeg':

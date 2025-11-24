@@ -6,7 +6,6 @@ const test = extendTestWithLogger(base);
 import HomePage from '../../pageObjects/homePage/homePage.js';
 import CartPage  from '../../pageObjects/cart/cartPage.js';
 import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAndConditionPage.js';
-import TopDealsPage from '../../pageObjects/TopDeals/topDealsPage.js';
 
     test.describe('GreenKart Cart Page', () => {
 
@@ -18,7 +17,7 @@ import TopDealsPage from '../../pageObjects/TopDeals/topDealsPage.js';
             log.info('Navigating to GreenKart home page');
             await homePage.navigateToHome();
 
-            const { addedDetails: selectedItems} = await homePage.addMultipleVegetablesToCart(vegetableData.items, log);
+            const { addedDetails: selectedItems} = await homePage.addMultipleVegetablesToCart(vegetableData.items);
 
             log.info('Opening cart popup');
             await homePage.clickOnCartIcon();
@@ -91,7 +90,7 @@ import TopDealsPage from '../../pageObjects/TopDeals/topDealsPage.js';
             log.info('Navigating to GreenKart home page');
             await homePage.navigateToHome();
 
-            const { addedDetails: selectedItems, totalPrice: grandTotal } = await homePage.addMultipleVegetablesToCart(vegetableData.items, log);
+            const { addedDetails: selectedItems, totalPrice: grandTotal } = await homePage.addMultipleVegetablesToCart(vegetableData.items);
 
             log.info('Opening cart popup');
             await homePage.clickOnCartIcon();
@@ -246,5 +245,4 @@ import TopDealsPage from '../../pageObjects/TopDeals/topDealsPage.js';
             expect(termsText).toContain('Here the terms and condition page Click to geo back Home'); 
         });
 
-        // ...existing code...
     });
