@@ -30,14 +30,14 @@ import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAnd
 
             for (const selected of selectedItems) {
                 log.info(`Verifying checkout details for: ${selected.name}`);
-                const found = checkoutTableDetails.find(item =>
+                const selectedCartItemDetails = checkoutTableDetails.find(item =>
                     item.name === selected.name &&
                     item.quantity === selected.quantity &&
                     item.price === selected.unitPrice &&
                     item.total === selected.price &&
                     item.image.toLowerCase().includes(selected.vegName.toLowerCase())
                 );
-                expect(found).toBeTruthy();
+                expect(selectedCartItemDetails).toBeTruthy();
             }
 
         });
@@ -73,12 +73,12 @@ import TermsAndConditionPage from '../../pageObjects/termsAndConditions/termsAnd
             expect(checkoutTableDetails.length).toBe(1);
 
             log.info('Verifying checkout table details for vegetable');
-            const item = checkoutTableDetails[0];
-            expect(item.name).toBe(vegDetails.name);
-            expect(item.quantity).toBe(vegDetails.quantity);
-            expect(item.price).toBe(vegDetails.price);
-            expect(item.total).toBe(expectedTotal);
-            expect(item.image.toLowerCase()).toContain(veg.name.toLowerCase());
+            const checkoutTableItem = checkoutTableDetails[0];
+            expect(checkoutTableItem.name).toBe(vegDetails.name);
+            expect(checkoutTableItem.quantity).toBe(vegDetails.quantity);
+            expect(checkoutTableItem.price).toBe(vegDetails.price);
+            expect(checkoutTableItem.total).toBe(expectedTotal);
+            expect(checkoutTableItem.image.toLowerCase()).toContain(veg.name.toLowerCase());
 
         });
 

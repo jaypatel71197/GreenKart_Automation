@@ -27,36 +27,30 @@ export default class TopDealsPage extends BasePage {
     async clickOnPageSizeDropDown() {
         await this.page.click(this.locators.pageSizeDropDown);
     }
-    async clickOnFirstButton() {
-        await this.page.click(this.locators.firstButton);
-    }
     async clickOnPreviousButton() {
         await this.page.click(this.locators.previousButton);
     }
     async clickOnNextButton() {
         await this.page.click(this.locators.nextButton);
     }
-    async clickOnLastButton() {
-        await this.page.click(this.locators.lastButton);
-    }
-async getVegetableData() {
-    await this.page.waitForSelector(this.locators.vegetableTableRows);
-    const rows = this.page.locator(this.locators.vegetableTableRows);
-    const rowCount = await rows.count();
-    const items = [];
+    async getVegetableData() {
+        await this.page.waitForSelector(this.locators.vegetableTableRows);
+        const rows = this.page.locator(this.locators.vegetableTableRows);
+        const rowCount = await rows.count();
+        const items = [];
 
-    for (let i = 0; i < rowCount; i++) {
-        const row = rows.nth(i);
-        const cells = row.locator(this.locators.checkoutRowCells);  
+        for (let i = 0; i < rowCount; i++) {
+            const row = rows.nth(i);
+            const cells = row.locator(this.locators.checkoutRowCells);  
 
-        const vegName = (await cells.nth(0).textContent())?.trim();
-        const price = (await cells.nth(1).textContent())?.trim();
-        const discountPrice = (await cells.nth(2).textContent())?.trim();
+            const vegName = (await cells.nth(0).textContent())?.trim();
+            const price = (await cells.nth(1).textContent())?.trim();
+            const discountPrice = (await cells.nth(2).textContent())?.trim();
 
-        items.push({ vegName, price, discountPrice });
-    }
+            items.push({ vegName, price, discountPrice });
+        }
 
-    return items;
-    }
+            return items;
+        }
 
 }

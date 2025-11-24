@@ -59,16 +59,16 @@ test.describe('GreenKart Purchase Vegetables', () => {
         expect(tableDetails[0].quantity).toBe(vegDetails.quantity);
 
         log.info('Verify summary details');
-        const summary = await cartPage.getCheckoutSummaryDetails();
-        expect(summary.noOfItems).toBe('1');
-        expect(summary.totalAmount).toBe(vegDetails.price);
-        if (summary.discountPercent) {
-            const totalAmount = Number(summary.totalAmount);
-            const discountPercent = Number(summary.discountPercent);
+        const checkoutSummaryDetails = await cartPage.getCheckoutSummaryDetails();
+        expect(checkoutSummaryDetails.noOfItems).toBe('1');
+        expect(checkoutSummaryDetails.totalAmount).toBe(vegDetails.price);
+        if (checkoutSummaryDetails.discountPercent) {
+            const totalAmount = Number(checkoutSummaryDetails.totalAmount);
+            const discountPercent = Number(checkoutSummaryDetails.discountPercent);
             const expectedDiscountedAmount = (totalAmount * (1 - discountPercent / 100)).toFixed(2);
-            expect(Number(summary.totalAfterDiscount)).toBeCloseTo(Number(expectedDiscountedAmount), 2);
+            expect(Number(checkoutSummaryDetails.totalAfterDiscount)).toBeCloseTo(Number(expectedDiscountedAmount), 2);
         } else {
-            expect(summary.totalAfterDiscount).toBe(summary.totalAmount);
+            expect(checkoutSummaryDetails.totalAfterDiscount).toBe(checkoutSummaryDetails.totalAmount);
         }
 
         log.info('Place order');
@@ -130,16 +130,16 @@ test.describe('GreenKart Purchase Vegetables', () => {
         }
 
         log.info('Verify summary details');
-        const summary = await cartPage.getCheckoutSummaryDetails();
-            expect(summary.noOfItems).toBe(vegetableData.items.length.toString());
-            expect(summary.totalAmount).toBe(totalPrice.toString());
-        if (summary.discountPercent) {
-            const totalAmount = Number(summary.totalAmount);
-            const discountPercent = Number(summary.discountPercent);
+        const checkoutSummaryDetails = await cartPage.getCheckoutSummaryDetails();
+        expect(checkoutSummaryDetails.noOfItems).toBe(vegetableData.items.length.toString());
+        expect(checkoutSummaryDetails.totalAmount).toBe(totalPrice.toString());
+        if (checkoutSummaryDetails.discountPercent) {
+            const totalAmount = Number(checkoutSummaryDetails.totalAmount);
+            const discountPercent = Number(checkoutSummaryDetails.discountPercent);
             const expectedDiscountedAmount = (totalAmount * (1 - discountPercent / 100)).toFixed(2);
-            expect(Number(summary.totalAfterDiscount)).toBeCloseTo(Number(expectedDiscountedAmount), 2);
+            expect(Number(checkoutSummaryDetails.totalAfterDiscount)).toBeCloseTo(Number(expectedDiscountedAmount), 2);
         } else {
-            expect(summary.totalAfterDiscount).toBe(summary.totalAmount);
+            expect(checkoutSummaryDetails.totalAfterDiscount).toBe(checkoutSummaryDetails.totalAmount);
         }
 
         log.info('Place order');
@@ -202,16 +202,16 @@ test.describe('GreenKart Purchase Vegetables', () => {
         expect(tableDetails[0].image.toLowerCase()).toContain(veg.name.toLowerCase());
 
         log.info('Verify summary details');
-        const summary = await cartPage.getCheckoutSummaryDetails();
-        expect(summary.noOfItems).toBe('1');
-        expect(summary.totalAmount).toBe(vegTotalPrice);
-        if (summary.discountPercent) {
-            const totalAmount = Number(summary.totalAmount);
-            const discountPercent = Number(summary.discountPercent);
+        const checkoutSummaryDetails = await cartPage.getCheckoutSummaryDetails();
+        expect(checkoutSummaryDetails.noOfItems).toBe('1');
+        expect(checkoutSummaryDetails.totalAmount).toBe(vegTotalPrice);
+        if (checkoutSummaryDetails.discountPercent) {
+            const totalAmount = Number(checkoutSummaryDetails.totalAmount);
+            const discountPercent = Number(checkoutSummaryDetails.discountPercent);
             const expectedDiscountedAmount = (totalAmount * (1 - discountPercent / 100)).toFixed(2);
-            expect(Number(summary.totalAfterDiscount)).toBeCloseTo(Number(expectedDiscountedAmount), 2);
+            expect(Number(checkoutSummaryDetails.totalAfterDiscount)).toBeCloseTo(Number(expectedDiscountedAmount), 2);
         } else {
-            expect(summary.totalAfterDiscount).toBe(summary.totalAmount);
+            expect(checkoutSummaryDetails.totalAfterDiscount).toBe(checkoutSummaryDetails.totalAmount);
         }
 
         log.info('Place order');

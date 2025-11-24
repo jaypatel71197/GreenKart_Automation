@@ -5,7 +5,7 @@ export default class HomePage extends BasePage {
     constructor(page) {
         super(page);
         this.locators = {
-            header: "//div[contains(@class, 'brand') and contains(., 'GREEN') and contains(., 'KART')]",
+            header: "//div[contains(@class, 'brand')][contains(., 'GREENKART')]",
             searchBox: 'input.search-keyword',
             productsWrapper:'div.products-wrapper > div',
             productCards: '.products .product',
@@ -87,15 +87,6 @@ export default class HomePage extends BasePage {
      return names;
     }
 
-    async addFirstProductToCart() {
-        const firstProduct = await this.page.$(this.locators.productCards);
-        if (firstProduct) {
-        const addToCartBtn = await firstProduct.$(this.locators.addToCartButton);
-        if (addToCartBtn) {
-        await this.ui.clickElement(addToCartBtn);
-        }
-        }
-    }
     async getVegetableDetails(vegName) {
     const card = await this.page.locator(this.locators.vegetableCardByName(vegName));
     const name = await card.locator(this.locators.productName).textContent();
