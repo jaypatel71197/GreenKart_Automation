@@ -1,9 +1,7 @@
-import BasePage from '../base/BasePage.js';
 
-
-export default class CartPage extends BasePage {
+export default class CartPage {
     constructor(page) {
-        super(page);
+        this.page = page;
         this.locators = {
             checkoutTableRows: "//table[@class='cartTable']/tbody/tr",
             checkoutRowCells: 'td',

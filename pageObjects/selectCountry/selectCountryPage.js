@@ -1,8 +1,7 @@
-import BasePage from '../base/BasePage.js';
 
-export default class SelectCountryPage extends BasePage {
-  constructor(page, ui) {
-    super(page, ui);
+export default class SelectCountryPage  {
+  constructor(page) {
+    this.page = page;
 
     this.locators = {
       countryDropdown: this.page.locator("div > select"),

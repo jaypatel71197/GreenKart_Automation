@@ -1,8 +1,7 @@
-import BasePage from "../base/BasePage";
 
-export default class TopDealsPage extends BasePage { 
+export default class TopDealsPage  { 
     constructor (page){
-        super(page);
+        this.page = page;
 
         this.locators = {
             
