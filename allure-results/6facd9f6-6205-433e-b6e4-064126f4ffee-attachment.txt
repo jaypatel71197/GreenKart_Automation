@@ -1,0 +1,2 @@
+[2026-02-18T12:51:58.664Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify home page title contains GreenKart - INTENTIONAL FAIL","testId":"4d03914f8ac97423ee13-12696b2e2901a182b42d"}
+[2026-02-18T12:52:01.300Z] INFO Verify page title - this assertion is intentionally wrong {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify home page title contains GreenKart - INTENTIONAL FAIL","testId":"4d03914f8ac97423ee13-12696b2e2901a182b42d"}

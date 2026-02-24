@@ -1,0 +1,43 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: GREENKART
+      - generic [ref=e8]:
+        - searchbox "Search for Vegetables and Fruits" [active] [ref=e9]: Broccoli
+        - button [ref=e10] [cursor=pointer]
+      - generic [ref=e11]:
+        - link "Limited offer - FREE Core Java & QA Resume course" [ref=e12] [cursor=pointer]:
+          - /url: https://rahulshettyacademy.com/
+        - link "Top Deals" [ref=e13] [cursor=pointer]:
+          - /url: "#/offers"
+        - link "Flight Booking" [ref=e14] [cursor=pointer]:
+          - /url: https://rahulshettyacademy.com/dropdownsPractise/
+        - table [ref=e16]:
+          - rowgroup [ref=e17]:
+            - 'row "Items : 0" [ref=e18]':
+              - cell "Items" [ref=e19]
+              - cell ":" [ref=e20]
+              - cell "0" [ref=e21]:
+                - strong [ref=e22]: "0"
+            - 'row "Price : 0" [ref=e23]':
+              - cell "Price" [ref=e24]
+              - cell ":" [ref=e25]
+              - cell "0" [ref=e26]:
+                - strong [ref=e27]: "0"
+        - link "Cart" [ref=e28] [cursor=pointer]:
+          - /url: "#"
+          - img "Cart" [ref=e29]
+  - generic [ref=e32]:
+    - img "Empty Tree" [ref=e33]
+    - heading "Sorry, no products matched your search!" [level=2] [ref=e34]
+    - paragraph [ref=e35]: Enter a different keyword and try.
+  - contentinfo [ref=e36]:
+    - paragraph [ref=e37]:
+      - text: © 2019
+      - strong [ref=e38]: GreenKart
+      - text: "- buy veg and fruits online"
+  - text: ₹ ₹
+```

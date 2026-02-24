@@ -1,0 +1,4 @@
+[2026-02-24T12:39:21.720Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify vegetable search and add to cart with wrong selector","testId":"4d03914f8ac97423ee13-426130e08fb210295cde"}
+[2026-02-24T12:39:25.790Z] INFO Verify page loaded {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify vegetable search and add to cart with wrong selector","testId":"4d03914f8ac97423ee13-426130e08fb210295cde"}
+[2026-02-24T12:39:25.952Z] INFO Search for Cucumber {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify vegetable search and add to cart with wrong selector","testId":"4d03914f8ac97423ee13-426130e08fb210295cde"}
+[2026-02-24T12:39:26.929Z] INFO Attempting to add Cucumber to cart using WRONG selector {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify vegetable search and add to cart with wrong selector","testId":"4d03914f8ac97423ee13-426130e08fb210295cde"}

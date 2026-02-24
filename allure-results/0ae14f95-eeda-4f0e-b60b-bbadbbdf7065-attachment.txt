@@ -1,0 +1,1 @@
+[2025-12-02T10:48:54.826Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify checkout table details match selected vegetables and totals for multiple vegetables","testId":"6e2d11bc123e0d1f7a40-0d94d0ce1fdbd987c652"}
