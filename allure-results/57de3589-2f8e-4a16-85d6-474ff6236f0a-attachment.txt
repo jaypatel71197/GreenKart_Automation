@@ -1,0 +1,4 @@
+[2026-02-24T12:30:43.852Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify home page loads and search works correctly","testId":"4d03914f8ac97423ee13-31933c409dad5f5d35eb"}
+[2026-02-24T12:30:46.547Z] INFO Verify home page header {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify home page loads and search works correctly","testId":"4d03914f8ac97423ee13-31933c409dad5f5d35eb"}
+[2026-02-24T12:30:46.717Z] INFO Verify search box is visible {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify home page loads and search works correctly","testId":"4d03914f8ac97423ee13-31933c409dad5f5d35eb"}
+[2026-02-24T12:30:46.878Z] INFO Search for a vegetable {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify home page loads and search works correctly","testId":"4d03914f8ac97423ee13-31933c409dad5f5d35eb"}

@@ -1,0 +1,3 @@
+[2026-02-18T12:51:58.799Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify home page loads and displays correct header - PASS","testId":"4d03914f8ac97423ee13-862935e00ef8343ed27e"}
+[2026-02-18T12:52:00.960Z] INFO Verify home page header {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify home page loads and displays correct header - PASS","testId":"4d03914f8ac97423ee13-862935e00ef8343ed27e"}
+[2026-02-18T12:52:00.994Z] INFO Verify search box is visible {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify home page loads and displays correct header - PASS","testId":"4d03914f8ac97423ee13-862935e00ef8343ed27e"}
