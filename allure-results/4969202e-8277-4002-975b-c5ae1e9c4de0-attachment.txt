@@ -1,0 +1,7 @@
+Vegetable Table Data: [
+  { vegName: 'Wheat', price: '67', discountPrice: '28' },
+  { vegName: 'Tomato', price: '37', discountPrice: '26' },
+  { vegName: 'Strawberry', price: '23', discountPrice: '15' },
+  { vegName: 'Rice', price: '37', discountPrice: '46' },
+  { vegName: 'Potato', price: '34', discountPrice: '22' }
+]

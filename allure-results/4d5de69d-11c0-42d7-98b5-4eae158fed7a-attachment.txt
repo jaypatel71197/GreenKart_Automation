@@ -1,0 +1,2 @@
+[2026-03-03T10:00:24.551Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify user can add single vegetable to cart","testId":"a031e71e282075d80adc-36eebf92baefb7863ae4"}
+[2026-03-03T10:00:28.192Z] INFO Verify cart info matches expected details {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify user can add single vegetable to cart","testId":"a031e71e282075d80adc-36eebf92baefb7863ae4"}

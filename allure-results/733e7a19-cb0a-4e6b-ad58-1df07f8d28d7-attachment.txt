@@ -1,0 +1,3 @@
+[2026-03-03T10:01:30.134Z] INFO Navigate to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"End-to-end: Single vegetable with multiple quantity purchase flow","testId":"9e7e308548ee3f495ca8-b80faa56cb05b401770b"}
+[2026-03-03T10:01:31.462Z] INFO Assert home page loaded {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"End-to-end: Single vegetable with multiple quantity purchase flow","testId":"9e7e308548ee3f495ca8-b80faa56cb05b401770b"}
+[2026-03-03T10:01:31.911Z] INFO Search for vegetable: Potato {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"End-to-end: Single vegetable with multiple quantity purchase flow","testId":"9e7e308548ee3f495ca8-b80faa56cb05b401770b"}

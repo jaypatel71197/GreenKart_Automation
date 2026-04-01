@@ -1,0 +1,1 @@
+[2026-03-03T10:00:32.139Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify user can add single vegetable with increased quantity to cart and verify with cart popup details","testId":"a031e71e282075d80adc-0ffe741574a9996a5961"}

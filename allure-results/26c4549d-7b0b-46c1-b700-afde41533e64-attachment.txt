@@ -1,0 +1,1 @@
+[2026-03-30T12:18:28.483Z] INFO Navigating to GreenKart home page, Search vegetable and click add to cart button {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify Terms and Conditions page opens and text is correct from checkout flow","testId":"6e2d11bc123e0d1f7a40-aefa094a3a7efbe4b9dc"}

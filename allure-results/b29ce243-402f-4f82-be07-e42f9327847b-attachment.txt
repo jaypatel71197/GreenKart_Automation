@@ -1,0 +1,2 @@
+[2026-03-03T10:00:22.352Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify search results are displayed correctly","testId":"a031e71e282075d80adc-ad17ca9f3f710cf0bc23"}
+[2026-03-03T10:00:22.935Z] INFO Executing search validation for scenario: singleVeg {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify search results are displayed correctly","testId":"a031e71e282075d80adc-ad17ca9f3f710cf0bc23"}

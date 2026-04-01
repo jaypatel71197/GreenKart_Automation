@@ -1,0 +1,2 @@
+[2026-03-30T12:16:21.616Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify home page load successfully","testId":"a031e71e282075d80adc-f333551fcc92ed4d1bbb"}
+[2026-03-30T12:16:24.017Z] INFO Verify home page opens successfully {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify home page load successfully","testId":"a031e71e282075d80adc-f333551fcc92ed4d1bbb"}

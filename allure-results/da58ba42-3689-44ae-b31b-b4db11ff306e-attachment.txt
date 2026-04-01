@@ -1,0 +1,1 @@
+[2026-03-30T12:16:55.863Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify summary details with selected details for single vegetable with multiple quantity","testId":"6e2d11bc123e0d1f7a40-38548aff5510dbc3fe8c"}

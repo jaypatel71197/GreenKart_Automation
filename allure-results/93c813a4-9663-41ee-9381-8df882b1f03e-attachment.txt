@@ -1,0 +1,1 @@
+[2026-03-03T09:59:39.401Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify checkout table details for multiQtyVeg","testId":"6e2d11bc123e0d1f7a40-7b5da574d46ab1b402c8"}

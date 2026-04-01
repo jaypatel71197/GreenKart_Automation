@@ -1,0 +1,4 @@
+[2026-03-03T10:01:03.819Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify checkout table details for multiQtyVeg","testId":"6e2d11bc123e0d1f7a40-4582bbdfddd3daea1c33"}
+[2026-03-03T10:01:09.942Z] INFO Opening cart popup {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify checkout table details for multiQtyVeg","testId":"6e2d11bc123e0d1f7a40-4582bbdfddd3daea1c33"}
+[2026-03-03T10:01:10.885Z] INFO Proceeding to checkout {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify checkout table details for multiQtyVeg","testId":"6e2d11bc123e0d1f7a40-4582bbdfddd3daea1c33"}
+[2026-03-03T10:01:12.112Z] INFO Getting checkout table details {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify checkout table details for multiQtyVeg","testId":"6e2d11bc123e0d1f7a40-4582bbdfddd3daea1c33"}

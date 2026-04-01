@@ -1,0 +1,2 @@
+[2026-03-03T09:59:06.227Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify invalid vegetable search gets no results","testId":"a031e71e282075d80adc-72f84b62499bd88755eb"}
+[2026-03-03T09:59:08.920Z] INFO Executing search validation for scenario: invalidVeg {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify invalid vegetable search gets no results","testId":"a031e71e282075d80adc-72f84b62499bd88755eb"}

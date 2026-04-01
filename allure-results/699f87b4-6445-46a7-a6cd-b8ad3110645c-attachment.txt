@@ -1,0 +1,2 @@
+[2026-03-03T09:59:10.312Z] INFO Navigating to GreenKart home page {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify user can add multiple vegetables to cart","testId":"a031e71e282075d80adc-b6e1ac7debb2d979eed5"}
+[2026-03-03T09:59:20.278Z] INFO Verify cart info matches expected details {"app":"GreenKartAutomation","module":"Core","env":"dev","test":"Verify user can add multiple vegetables to cart","testId":"a031e71e282075d80adc-b6e1ac7debb2d979eed5"}
