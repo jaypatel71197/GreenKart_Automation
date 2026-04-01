@@ -1,11 +1,8 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
 
-<<<<<<< HEAD
-=======
 // Note: dotenv is loaded automatically by playwright-ai-reporter from .env file in project root
 
->>>>>>> 207a8376fdf1efa1ed8bab071c6a1feaf8c16ed1
 const isCI = !!process.env.CI;
 const resolvedRetries = Number(process.env.PLAYWRIGHT_RETRIES ?? (isCI ? 2 : 0));
 const resolvedWorkers = process.env.PLAYWRIGHT_WORKERS
@@ -23,8 +20,6 @@ const allureReporter = [
   },
 ];
 
-<<<<<<< HEAD
-=======
 /** @type {import('@playwright/test').ReporterDescription} */
 const aiReporter = [
   'playwright-ai-reporter',
@@ -51,7 +46,6 @@ const aiReporter = [
   },
 ];
 
->>>>>>> 207a8376fdf1efa1ed8bab071c6a1feaf8c16ed1
 const desktopBrowserProjects = [
   {
     name: 'chromium-desktop',
@@ -66,17 +60,6 @@ const desktopBrowserProjects = [
     use: { ...devices['Desktop Safari'] },
   },
 ];
-<<<<<<< HEAD
-
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
-=======
->>>>>>> 207a8376fdf1efa1ed8bab071c6a1feaf8c16ed1
 
 /**
  * @see https://playwright.dev/docs/test-configuration
@@ -88,15 +71,6 @@ export default defineConfig({
   retries: resolvedRetries,
   workers: resolvedWorkers,
   timeout: Number(process.env.TEST_TIMEOUT ?? 30_000),
-<<<<<<< HEAD
-  reporter: [allureReporter],
-  use: {
-    baseURL,
-    trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
-    headless: isHeadless,
-    video: isCI ? 'retain-on-failure' : 'off',
-=======
   reporter: [allureReporter, aiReporter],
   use: {
     baseURL,
@@ -104,7 +78,6 @@ export default defineConfig({
     screenshot: 'only-on-failure',       // Screenshots on failure (attached to HTML report)
     headless: isHeadless,
     video: 'retain-on-failure',          // Video on failure for debugging
->>>>>>> 207a8376fdf1efa1ed8bab071c6a1feaf8c16ed1
   },
   projects: desktopBrowserProjects,
   // webServer: {
