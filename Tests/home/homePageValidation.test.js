@@ -5,8 +5,25 @@ import { extendTestWithLogger } from '../../utils/helpers/testWithLogger.js';
 const test = extendTestWithLogger(base);
 import HomePage from '../../pageObjects/homePage/homePage.js';
 
+const scenarioTypes = Object.freeze({
+    SINGLE: 'singleVeg',
+    MULTIPLE: 'multipleVeg',
+    MULTI_QTY: 'multiQtyVeg',
+    INVALID: 'invalidVeg'
+});
+
+const getScenarioByType = scenarioType => {
+    const scenario = vegetableScenarios.scenarios.find(entry => entry.type === scenarioType);
+    if (!scenario) {
+        throw new Error(`Unable to find scenario for type: ${scenarioType}`);
+    }
+    return scenario;
+};
+
+const asItemArray = scenario => scenario.items ?? [{ name: scenario.name, quantity: scenario.quantity }];
 
 test.describe('GreenKart Home Page', () => {
+    test.describe.configure({ mode: 'parallel' });
 
     test('Verify home page load successfully', async ({ page, log }) => {
         const homePage = new HomePage(page);
@@ -19,142 +36,136 @@ test.describe('GreenKart Home Page', () => {
         expect(await homePage.isProductsWrapperVisible()).toBeTruthy();
     });
 
-    test('Verify search results are displayed correctly', async ({ page, log }) => {
-        const homePage = new HomePage(page);
-        const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'singleVeg');
-        const vegName = vegetableData.name;
-
-        log.info('Navigating to GreenKart home page');
-        await homePage.navigateToHome();
-
-        log.info(`Search for vegetable`);
-        await homePage.searchVegetable(vegName);
-        const results = await homePage.getSearchResults();
-
-        log.info(`Verify Search results are displayed correctly`);
-        expect(results.some(name => name.toLowerCase().includes(vegName.toLowerCase()))).toBeTruthy();
-    });
-
-     test('Verify invalid vegetable search gets no results', async ({ page, log }) => {
-        const homePage = new HomePage(page);
-        log.info('Navigating to GreenKart home page');
-        await homePage.navigateToHome();
-
-        const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'invalidVeg');
-        const vegName = vegetableData.name;
-        await homePage.searchVegetable(vegName);
-
-        const noResultMessage = await homePage.getNoResultMessage();
-        expect(noResultMessage).toContain(TEXT.NO_RESULT_FOUND);
-    });
-
-    test('Verify user can add single vegetable to cart', async ({ page, log }) => {
-        const homePage = new HomePage(page);
-        const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'singleVeg');
-        const vegName = vegetableData.name;
-        log.info('Navigating to GreenKart home page');
-        await homePage.navigateToHome();
-
-        log.info(`Search vegetable`);
-        await homePage.searchVegetable(vegName);
-
-        log.info('Click on Add to Cart button');
-        await homePage.clickAddToCartButton(vegName);
-        const vegDetails = await homePage.getVegetableDetails(vegName);
-
-        log.info('Verify cart info matches added vegetable details');
-        const cartInfo = await homePage.getCartInfo();
-        expect(cartInfo.items).toBe(vegDetails.quantity.toString());
-        expect(cartInfo.price).toBe(vegDetails.price.toString());
-    });
-
-    test('Verify user can add multiple vegetables to cart', async ({ page, log }) => {
-        const homePage = new HomePage(page);
-        const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'multipleVeg');
-        await homePage.navigateToHome();
-
-        const { addedDetails, totalPrice } = await homePage.addMultipleVegetablesToCart(vegetableData.items);
-
-        log.info('verify cart info matches added vegetable details');
-        const cartInfo = await homePage.getCartInfo();
-        expect(cartInfo.items).toBe(vegetableData.items.length.toString());
-        expect(cartInfo.price).toBe(totalPrice.toString());
-    });
-
-        test('Verify user can add single vegetable with increased quantity to cart', async ({ page, log }) => {
-        const homePage = new HomePage(page);
-        const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'multiQtyVeg');
-        await homePage.navigateToHome();
-        const vegName = vegetableData.name;
-        const vegQuantity = vegetableData.quantity;
-        log.info(`Searching for vegetable: ${vegName}`);
-        await homePage.searchVegetable(vegName);
-        log.info(`Click on increase quantity button`);
-        await homePage.clickonIncreaseButton(vegName, vegQuantity - 1);
-        log.info('Click on Add to Cart button');
-        await homePage.clickAddToCartButton(vegName);
-        log.info('Get vegetable details');
-        const vegDetails = await homePage.getVegetableDetails(vegName);
-        const totalPrice = Number(vegDetails.price) * Number(vegDetails.quantity);
-
-        log.info('Verify cart info matches added vegetable details');
-        const cartInfo = await homePage.getCartInfo();
-        expect(cartInfo.items).toBe('1');
-        expect(cartInfo.price).toBe(totalPrice.toString());
-    });
-
-        test('Verify user can add multiple vegetables to cart and verify with cart popup details', async ({ page, log }) => {
-        const homePage = new HomePage(page);
-        const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'multipleVeg');
-        await homePage.navigateToHome();
-
-        const { addedDetails } = await homePage.addMultipleVegetablesToCart(vegetableData.items);
-
-        log.info('Click on cart icon');
-        await homePage.clickOnCartIcon();
-
-        log.info('Getting cart popup details and verify details with actual added details');
-        const popupDetails = await homePage.getCartPopupDetails();
-
-        expect(popupDetails.length).toBe(addedDetails.length);
-
-        for (let i = 0; i < addedDetails.length; i++) {
-            expect(popupDetails[i].name).toBe(addedDetails[i].name);
-            expect(popupDetails[i].price).toBe(addedDetails[i].price);
-            expect(popupDetails[i].quantity.replace(/\D/g, '')).toBe(addedDetails[i].quantity);
+    const searchValidationTestCases = [
+        {
+            title: 'Verify search results are displayed correctly',
+            scenarioType: scenarioTypes.SINGLE,
+            validator: async ({ homePage, scenario }) => {
+                await homePage.searchVegetable(scenario.name);
+                const results = await homePage.getSearchResults();
+                expect(results.some(name => name.toLowerCase().includes(scenario.name.toLowerCase()))).toBeTruthy();
+            }
+        },
+        {
+            title: 'Verify invalid vegetable search gets no results',
+            scenarioType: scenarioTypes.INVALID,
+            validator: async ({ homePage, scenario }) => {
+                await homePage.searchVegetable(scenario.name);
+                const noResultMessage = await homePage.getNoResultMessage();
+                expect(noResultMessage).toContain(TEXT.NO_RESULT_FOUND);
+            }
         }
-    });
-        test('Verify user can add single vegetable with increased quantity to cart and verify with cart popup details', async ({ page, log }) => {
-        const homePage = new HomePage(page);
-        const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'multiQtyVeg');
-        await homePage.navigateToHome();
-        const vegName = vegetableData.name;
-        const vegQuantity = vegetableData.quantity;
-        log.info(`Searching for vegetable: ${vegName}`);
-        await homePage.searchVegetable(vegName);
-        log.info(`Click on increase quantity button`);
-        await homePage.clickonIncreaseButton(vegName, vegQuantity - 1);
-        log.info('Click on Add to Cart button');
-        await homePage.clickAddToCartButton(vegName);
-        log.info('Get vegetable details');
-        const vegDetails = await homePage.getVegetableDetails(vegName);
+    ];
 
-        log.info('Click on cart icon');
-        await homePage.clickOnCartIcon();
+    for (const { title, scenarioType, validator } of searchValidationTestCases) {
+        test(title, async ({ page, log }) => {
+            const homePage = new HomePage(page);
+            const scenario = getScenarioByType(scenarioType);
+            log.info('Navigating to GreenKart home page');
+            await homePage.navigateToHome();
+            log.info(`Executing search validation for scenario: ${scenarioType}`);
+            await validator({ homePage, scenario });
+        });
+    }
 
-        log.info('Getting cart popup details and verify details with actual added details');
-        const popupDetails = await homePage.getCartPopupDetails();
+    const cartInfoValidationCases = [
+        {
+            title: 'Verify user can add single vegetable to cart',
+            scenarioType: scenarioTypes.SINGLE,
+            prepareExpectations: async ({ homePage, scenario }) => {
+                await homePage.searchVegetable(scenario.name);
+                await homePage.clickAddToCartButton(scenario.name);
+                const vegDetails = await homePage.getVegetableDetails(scenario.name);
+                return {
+                    expectedItems: vegDetails.quantity.toString(),
+                    expectedPrice: vegDetails.price.toString()
+                };
+            }
+        },
+        {
+            title: 'Verify user can add multiple vegetables to cart',
+            scenarioType: scenarioTypes.MULTIPLE,
+            prepareExpectations: async ({ homePage, scenario }) => {
+                const { totalPrice } = await homePage.addMultipleVegetablesToCart(asItemArray(scenario));
+                return {
+                    expectedItems: scenario.items.length.toString(),
+                    expectedPrice: totalPrice.toString()
+                };
+            }
+        },
+        {
+            title: 'Verify user can add single vegetable with increased quantity to cart',
+            scenarioType: scenarioTypes.MULTI_QTY,
+            prepareExpectations: async ({ homePage, scenario }) => {
+                const { totalPrice } = await homePage.addMultipleVegetablesToCart(asItemArray(scenario));
+                return {
+                    expectedItems: '1',
+                    expectedPrice: totalPrice.toString()
+                };
+            }
+        }
+    ];
 
-        expect(popupDetails.length).toBe(1);
-        expect(popupDetails[0].name).toBe(vegDetails.name);
-        expect(popupDetails[0].price).toBe(vegDetails.price);
-        expect(popupDetails[0].quantity.replace(/\D/g, '')).toBe(vegDetails.quantity);
-    });
+    for (const { title, scenarioType, prepareExpectations } of cartInfoValidationCases) {
+        test(title, async ({ page, log }) => {
+            const homePage = new HomePage(page);
+            const scenario = getScenarioByType(scenarioType);
+            log.info('Navigating to GreenKart home page');
+            await homePage.navigateToHome();
+            const { expectedItems, expectedPrice } = await prepareExpectations({ homePage, scenario });
+            log.info('Verify cart info matches expected details');
+            const cartInfo = await homePage.getCartInfo();
+            expect(cartInfo.items).toBe(expectedItems);
+            expect(cartInfo.price).toBe(expectedPrice);
+        });
+    }
+
+    const cartPopupValidationCases = [
+        {
+            title: 'Verify user can add multiple vegetables to cart and verify with cart popup details',
+            scenarioType: scenarioTypes.MULTIPLE,
+            assertion: async ({ homePage, scenario }) => {
+                const { addedDetails } = await homePage.addMultipleVegetablesToCart(scenario.items);
+                await homePage.clickOnCartIcon();
+                const popupDetails = await homePage.getCartPopupDetails();
+                expect(popupDetails.length).toBe(addedDetails.length);
+                for (let i = 0; i < addedDetails.length; i++) {
+                    expect(popupDetails[i].name).toBe(addedDetails[i].name);
+                    expect(popupDetails[i].price).toBe(addedDetails[i].price);
+                    expect(popupDetails[i].quantity.replace(/\D/g, '')).toBe(addedDetails[i].quantity);
+                }
+            }
+        },
+        {
+            title: 'Verify user can add single vegetable with increased quantity to cart and verify with cart popup details',
+            scenarioType: scenarioTypes.MULTI_QTY,
+            assertion: async ({ homePage, scenario }) => {
+                const { addedDetails } = await homePage.addMultipleVegetablesToCart(asItemArray(scenario));
+                const expectedItem = addedDetails[0];
+                await homePage.clickOnCartIcon();
+                const popupDetails = await homePage.getCartPopupDetails();
+                expect(popupDetails.length).toBe(1);
+                expect(popupDetails[0].name).toBe(expectedItem.name);
+                expect(popupDetails[0].price).toBe(expectedItem.price);
+                expect(popupDetails[0].quantity.replace(/\D/g, '')).toBe(expectedItem.quantity);
+            }
+        }
+    ];
+
+    for (const { title, scenarioType, assertion } of cartPopupValidationCases) {
+        test(title, async ({ page, log }) => {
+            const homePage = new HomePage(page);
+            const scenario = getScenarioByType(scenarioType);
+            log.info('Navigating to GreenKart home page');
+            await homePage.navigateToHome();
+            await assertion({ homePage, scenario });
+        });
+    }
 
     test('Verify removing single vegetable from cart popup', async ({ page, log }) => {
-        const homePage = new HomePage(page);
-        const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'singleVeg');
-        const vegName = vegetableData.name;
+    const homePage = new HomePage(page);
+    const vegetableData = getScenarioByType(scenarioTypes.SINGLE);
+    const vegName = vegetableData.name;
 
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();
@@ -188,8 +199,8 @@ test.describe('GreenKart Home Page', () => {
     });
 
     test('Verify removing one vegetable from cart updates cart info', async ({ page, log }) => {
-        const homePage = new HomePage(page);
-        const vegetableData = vegetableScenarios.scenarios.find(s => s.type === 'multipleVeg');
+    const homePage = new HomePage(page);
+    const vegetableData = getScenarioByType(scenarioTypes.MULTIPLE);
 
         log.info('Navigating to GreenKart home page');
         await homePage.navigateToHome();

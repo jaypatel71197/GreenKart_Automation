@@ -1,6 +1,38 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
 
+const isCI = !!process.env.CI;
+const resolvedRetries = Number(process.env.PLAYWRIGHT_RETRIES ?? (isCI ? 2 : 0));
+const resolvedWorkers = process.env.PLAYWRIGHT_WORKERS
+  ? Number(process.env.PLAYWRIGHT_WORKERS)
+  : (isCI ? 2 : undefined);
+const baseURL = process.env.BASE_URL ?? 'https://rahulshettyacademy.com/seleniumPractise/#/';
+const isHeadless = process.env.HEADLESS ? process.env.HEADLESS === 'true' : false;
+/** @type {import('@playwright/test').ReporterDescription} */
+const allureReporter = [
+  'allure-playwright',
+  {
+    detail: true,
+    outputFolder: process.env.ALLURE_RESULTS_DIR ?? 'allure-results',
+    suiteTitle: false,
+  },
+];
+
+const desktopBrowserProjects = [
+  {
+    name: 'chromium-desktop',
+    use: { ...devices['Desktop Chrome'] },
+  },
+  {
+    name: 'firefox-desktop',
+    use: { ...devices['Desktop Firefox'] },
+  },
+  {
+    name: 'webkit-desktop',
+    use: { ...devices['Desktop Safari'] },
+  },
+];
+
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -15,24 +47,19 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './Tests',
   fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
-  reporter: [
-    ['allure-playwright']
-  ],
+  forbidOnly: isCI,
+  retries: resolvedRetries,
+  workers: resolvedWorkers,
+  timeout: Number(process.env.TEST_TIMEOUT ?? 30_000),
+  reporter: [allureReporter],
   use: {
-    // baseURL: 'http://localhost:3000',
+    baseURL,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
-    headless: false,
+    headless: isHeadless,
+    video: isCI ? 'retain-on-failure' : 'off',
   },
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    }
-  ],
+  projects: desktopBrowserProjects,
   // webServer: {
   //   command: 'npm run start',
   //   url: 'http://localhost:3000',
